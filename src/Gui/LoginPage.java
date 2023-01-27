@@ -4,21 +4,41 @@
  */
 package Gui;
 
+import backend.ChatClient;
+import java.awt.Toolkit;
+import java.io.IOException;
+import Validation.ValidateEmail;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Krishna
  */
 public class LoginPage extends javax.swing.JFrame {
-
+    int mouseX;
+    int mouseY;
+    boolean isValid;
+    ChatClient clientObj;
     /**
      * Creates new form LoginPage
      */
     public LoginPage() {
 //        jLabel2.setFont(new java.awt.Font("Raleway", 0, 48));
+        connectClient();
         initComponents();
+        this.setLocation(Toolkit.getDefaultToolkit().getScreenSize().width/2 - this.getWidth()/2,
+                        Toolkit.getDefaultToolkit().getScreenSize().height/2 - this.getHeight()/2);
         jLabel2.setFont(new java.awt.Font("Raleway", 0, 48));
+        lblError.setVisible(false);
+        setVisible(true);
     }
-
+    
+    private void connectClient(){
+        try{
+            clientObj = new ChatClient(this);
+        }catch(IOException e){
+            System.out.println(e);
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -33,17 +53,24 @@ public class LoginPage extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        txtUsername = new javax.swing.JTextField();
+        txtEmail = new javax.swing.JTextField();
         txtPassword = new javax.swing.JPasswordField();
         lblPassword = new javax.swing.JLabel();
-        lblUsername = new javax.swing.JLabel();
+        lblEmail = new javax.swing.JLabel();
         lblLoginBtn = new javax.swing.JLabel();
         jSepPassword = new javax.swing.JSeparator();
         jSepUsername = new javax.swing.JSeparator();
+        lblSignUpBtn = new javax.swing.JLabel();
+        lblError = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        lblToClose = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
 
+        jPanel1.setBackground(new java.awt.Color(20, 25, 33));
         jPanel1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 5, true));
+        jPanel1.setForeground(new java.awt.Color(255, 255, 255));
 
         jPanel3.setBackground(new java.awt.Color(5, 23, 38));
         jPanel3.setPreferredSize(new java.awt.Dimension(600, 700));
@@ -74,21 +101,26 @@ public class LoginPage extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(129, 255, 217));
         jLabel2.setText("Login");
 
-        txtUsername.setBackground(new java.awt.Color(20, 25, 33));
-        txtUsername.setFont(new java.awt.Font("Ebrima", 0, 20)); // NOI18N
-        txtUsername.setForeground(new java.awt.Color(129, 255, 217));
-        txtUsername.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        txtUsername.addFocusListener(new java.awt.event.FocusAdapter() {
+        txtEmail.setBackground(new java.awt.Color(20, 25, 33));
+        txtEmail.setFont(new java.awt.Font("Ebrima", 0, 20)); // NOI18N
+        txtEmail.setForeground(new java.awt.Color(129, 255, 217));
+        txtEmail.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        txtEmail.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
-                txtUsernameFocusGained(evt);
+                txtEmailFocusGained(evt);
             }
             public void focusLost(java.awt.event.FocusEvent evt) {
-                txtUsernameFocusLost(evt);
+                txtEmailFocusLost(evt);
             }
         });
-        txtUsername.addActionListener(new java.awt.event.ActionListener() {
+        txtEmail.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtUsernameActionPerformed(evt);
+                txtEmailActionPerformed(evt);
+            }
+        });
+        txtEmail.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtEmailKeyReleased(evt);
             }
         });
 
@@ -115,10 +147,10 @@ public class LoginPage extends javax.swing.JFrame {
         lblPassword.setForeground(new java.awt.Color(129, 255, 217));
         lblPassword.setText("Password");
 
-        lblUsername.setBackground(new java.awt.Color(102, 102, 102));
-        lblUsername.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        lblUsername.setForeground(new java.awt.Color(129, 255, 217));
-        lblUsername.setText("Username");
+        lblEmail.setBackground(new java.awt.Color(102, 102, 102));
+        lblEmail.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
+        lblEmail.setForeground(new java.awt.Color(129, 255, 217));
+        lblEmail.setText("Email");
 
         lblLoginBtn.setBackground(new java.awt.Color(20, 25, 33));
         lblLoginBtn.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
@@ -143,6 +175,28 @@ public class LoginPage extends javax.swing.JFrame {
 
         jSepUsername.setForeground(new java.awt.Color(129, 255, 217));
 
+        lblSignUpBtn.setBackground(new java.awt.Color(20, 25, 33));
+        lblSignUpBtn.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        lblSignUpBtn.setForeground(new java.awt.Color(129, 255, 217));
+        lblSignUpBtn.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblSignUpBtn.setText("Sign Up");
+        lblSignUpBtn.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(129, 255, 217), 1, true));
+        lblSignUpBtn.setOpaque(true);
+        lblSignUpBtn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblSignUpBtnMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                lblSignUpBtnMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                lblSignUpBtnMouseExited(evt);
+            }
+        });
+
+        lblError.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/close1.png"))); // NOI18N
+        lblError.setText("jLabel3");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -153,37 +207,51 @@ public class LoginPage extends javax.swing.JFrame {
                         .addGap(234, 234, 234)
                         .addComponent(jLabel2))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(60, 60, 60)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lblUsername)
-                            .addComponent(lblPassword)
-                            .addComponent(txtUsername)
-                            .addComponent(txtPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
-                            .addComponent(jSepPassword)
-                            .addComponent(lblLoginBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
-                            .addComponent(jSepUsername))))
-                .addContainerGap(43, Short.MAX_VALUE))
+                        .addGap(51, 51, 51)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(lblEmail)
+                                .addComponent(lblPassword)
+                                .addComponent(txtPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
+                                .addGroup(jPanel2Layout.createSequentialGroup()
+                                    .addComponent(lblLoginBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(60, 60, 60)
+                                    .addComponent(lblSignUpBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jSepPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 469, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtEmail)
+                                    .addComponent(jSepUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(lblError, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(47, 47, 47)))))
+                .addGap(19, 19, 19))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(60, 60, 60)
+                .addGap(77, 77, 77)
                 .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 128, Short.MAX_VALUE)
-                .addComponent(lblUsername)
+                .addGap(60, 60, 60)
+                .addComponent(lblEmail)
                 .addGap(20, 20, 20)
-                .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jSepUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, 0)
+                        .addComponent(jSepUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblError))
+                .addGap(40, 40, 40)
                 .addComponent(lblPassword)
                 .addGap(20, 20, 20)
                 .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(jSepPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(81, 81, 81)
-                .addComponent(lblLoginBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(94, 94, 94))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblLoginBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblSignUpBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(77, 77, 77))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -205,26 +273,65 @@ public class LoginPage extends javax.swing.JFrame {
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
+        jPanel4.setBackground(new java.awt.Color(20, 25, 33));
+        jPanel4.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            public void mouseDragged(java.awt.event.MouseEvent evt) {
+                jPanel4MouseDragged(evt);
+            }
+        });
+        jPanel4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                jPanel4MousePressed(evt);
+            }
+        });
+
+        lblToClose.setBackground(new java.awt.Color(255, 51, 51));
+        lblToClose.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        lblToClose.setForeground(new java.awt.Color(255, 255, 255));
+        lblToClose.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblToClose.setText("X");
+        lblToClose.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblToClose.setOpaque(true);
+        lblToClose.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblToCloseMouseClicked(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(lblToClose, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(lblToClose, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(0, 0, 0)
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(0, 0, 0))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(0, 0, 0))
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    
     private void txtPasswordFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusGained
 //        jSepPassword.setForeground(new java.awt.Color(129, 255, 217));
     }//GEN-LAST:event_txtPasswordFocusGained
@@ -238,30 +345,103 @@ public class LoginPage extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPasswordActionPerformed
 
     private void lblLoginBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLoginBtnMouseClicked
+        if(isValid){
+           String email = txtEmail.getText();
+           String password = txtPassword.getText();
+
+    //        System.out.println(username + password);
+           if(!"".equalsIgnoreCase(email) && !"".equalsIgnoreCase(password)){
+               clientObj.login(email, password);
+           } 
+        }else{
+            JOptionPane.showMessageDialog(this, "Enter Valid Credentials", "Error!", JOptionPane.ERROR_MESSAGE);
+        }
         
     }//GEN-LAST:event_lblLoginBtnMouseClicked
 
     private void lblLoginBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLoginBtnMouseEntered
-       
+       lblLoginBtn.setBackground(new java.awt.Color(204, 204, 204));
     }//GEN-LAST:event_lblLoginBtnMouseEntered
 
     private void lblLoginBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLoginBtnMouseExited
-      
+      lblLoginBtn.setBackground(new java.awt.Color(20, 25, 33));
     }//GEN-LAST:event_lblLoginBtnMouseExited
 
-    private void txtUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsernameActionPerformed
+    private void txtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmailActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtUsernameActionPerformed
+    }//GEN-LAST:event_txtEmailActionPerformed
 
-    private void txtUsernameFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUsernameFocusLost
+    private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
         //        jSepUsername.setForeground(new java.awt.Color(60, 63, 65));
         jSepUsername.setBackground(new java.awt.Color(129, 255, 217));
         jSepUsername.setForeground(new java.awt.Color(129, 255, 217));
-    }//GEN-LAST:event_txtUsernameFocusLost
+    }//GEN-LAST:event_txtEmailFocusLost
 
-    private void txtUsernameFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUsernameFocusGained
+    private void txtEmailFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusGained
         //        jSepUsername.setForeground(new java.awt.Color(129, 255, 217));
-    }//GEN-LAST:event_txtUsernameFocusGained
+    }//GEN-LAST:event_txtEmailFocusGained
+
+    private void lblSignUpBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSignUpBtnMouseClicked
+        if(isValid){
+           String email = txtEmail.getText();
+           String password = txtPassword.getText();
+
+    //        System.out.println(username + password);
+           if(!"".equalsIgnoreCase(email) && !"".equalsIgnoreCase(password)){
+               clientObj.signUp(email, password);
+           } 
+        }else{
+            JOptionPane.showMessageDialog(this, "Enter Valid Credentials", "Error!", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_lblSignUpBtnMouseClicked
+
+    private void lblSignUpBtnMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSignUpBtnMouseEntered
+        lblSignUpBtn.setBackground(new java.awt.Color(204, 204, 204));
+    }//GEN-LAST:event_lblSignUpBtnMouseEntered
+
+    private void lblSignUpBtnMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSignUpBtnMouseExited
+        lblSignUpBtn.setBackground(new java.awt.Color(20, 25, 33));
+    }//GEN-LAST:event_lblSignUpBtnMouseExited
+
+    private void lblToCloseMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblToCloseMouseClicked
+//        CustomDialog cObj = new CustomDialog(this, false){
+//            @Override
+//            public void actions(String btnClicked, Object src){
+//                if(btnClicked.equals("YES")){
+//                    System.exit(1);
+//                }else if(btnClicked.equals("NO")){
+                try{
+                    clientObj.exit();
+                    System.exit(1);
+                }catch(IOException e){
+                    System.out.println(e);
+                }
+//                }
+//            }
+//        };
+//        cObj.showDialog("Are you Sure you want to close", "confirm?", CustomDialog.YES_NO_OPTION, CustomDialog.CONFIRM_ICON);
+    }//GEN-LAST:event_lblToCloseMouseClicked
+
+    private void jPanel4MousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel4MousePressed
+        this.mouseX = evt.getX();
+        this.mouseY = evt.getY();
+    }//GEN-LAST:event_jPanel4MousePressed
+
+    private void jPanel4MouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel4MouseDragged
+        int x = evt.getXOnScreen();
+        int y = evt.getYOnScreen();
+        this.setLocation(x - mouseX, y - mouseY);
+    }//GEN-LAST:event_jPanel4MouseDragged
+
+    private void txtEmailKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtEmailKeyReleased
+        if(!ValidateEmail.validateEmailId(txtEmail.getText()) || txtEmail.getText().isEmpty()){
+            lblError.setVisible(true);
+            isValid = false;
+        }else{
+            lblError.setVisible(false);
+            isValid = true;
+        }
+    }//GEN-LAST:event_txtEmailKeyReleased
 
     /**
      * @param args the command line arguments
@@ -304,12 +484,16 @@ public class LoginPage extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JSeparator jSepPassword;
     private javax.swing.JSeparator jSepUsername;
+    private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblError;
     private javax.swing.JLabel lblLoginBtn;
     private javax.swing.JLabel lblPassword;
-    private javax.swing.JLabel lblUsername;
+    private javax.swing.JLabel lblSignUpBtn;
+    private javax.swing.JLabel lblToClose;
+    private javax.swing.JTextField txtEmail;
     private javax.swing.JPasswordField txtPassword;
-    private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
 }
