@@ -2,6 +2,7 @@ package backend;
 
 import Gui.LoginPage;
 import Helpers.CommunicationHelperConstants;
+import gui.ChatFrame;
 import java.io.*;
 import java.net.Socket;
 
@@ -11,9 +12,9 @@ public class ChatClient{
 	private BufferedReader serverRead;
 	private BufferedReader br;
         LoginPage login;
-
-	public ChatClient(LoginPage login)throws IOException{
-            this.login = login;
+        ChatFrame c;
+	public ChatClient()throws IOException{
+            login = new LoginPage(this);
             s = new Socket("127.0.0.1", 8765);
             initialize();
 //            giveName();
@@ -34,7 +35,13 @@ public class ChatClient{
             send(prepareSignUpMessage(email, password));
         }
         public void onLoginSuccessful(boolean loginStatus){
-            System.out.println("Woohooooo");
+            login.dispose();
+            System.out.println("hii");
+            c = new ChatFrame(this);
+        }
+        public void onSignUpSuccessful(boolean signUpStatus){
+            login.dispose();
+            c = new ChatFrame(this);
         }
         public void send(String message){
             serverWrite.println(message);
@@ -59,5 +66,12 @@ public class ChatClient{
         }
         public String prepareSignUpMessage(String email, String password){
             return CommunicationHelperConstants.SIGNUP + "=" + email + ":" + password;
+        }
+        public static void main(String args[]){
+            try{
+                ChatClient clientObj = new ChatClient();
+            }catch(IOException e){
+                System.out.println(e);
+            }
         }
 }

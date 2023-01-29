@@ -4,6 +4,7 @@ import Helpers.CommunicationHelperConstants;
 import java.io.*;
 import java.net.*;
 import java.util.*;
+import javax.swing.JOptionPane;
 public class ClientReceive extends Thread{
 	Socket s;
 	String str = "";
@@ -23,16 +24,31 @@ public class ClientReceive extends Thread{
                     switch(type){
                         case CommunicationHelperConstants.LOGIN:
                             boolean loginStatus = MessageHandler.parseLoginStatus(str);
+                            String statusMessage = MessageHandler.parseLoginMessage(str);
                             if(loginStatus){
-                                refObj.onLoginSuccessful(MessageHandler.parseLoginStatus(str));
+                                refObj.onLoginSuccessful(loginStatus);
                             }else{
-                                System.out.println("please signup");
+//                                System.out.println("please signup");
+                                if("already logged in".equals(statusMessage)){
+                                    System.out.println("already logged in");
+                                    JOptionPane.showMessageDialog(null, "Already Logged in", "Error", JOptionPane.ERROR_MESSAGE);
+                                }else if("sign up".equals(statusMessage)){
+                                    System.out.println("Please sign up");
+                                    JOptionPane.showMessageDialog(null, "Please sign up", "Error", JOptionPane.ERROR_MESSAGE);
+                                }
                             }
                             break;
                         case CommunicationHelperConstants.EXIT:
                             status = false;
                             s.close();
                             break;
+                        case CommunicationHelperConstants.SIGNUP:
+                            boolean signUpStatus = MessageHandler.parseLoginStatus(str);
+                            if(signUpStatus){
+                                refObj.onSignUpSuccessful(signUpStatus);
+                            }else{
+                                JOptionPane.showMessageDialog(null, "User account already exists", "Error", JOptionPane.ERROR_MESSAGE);
+                            }
                     }
                 }        
             }catch(IOException e){

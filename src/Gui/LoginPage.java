@@ -21,9 +21,10 @@ public class LoginPage extends javax.swing.JFrame {
     /**
      * Creates new form LoginPage
      */
-    public LoginPage() {
+    public LoginPage(ChatClient clientObj) {
 //        jLabel2.setFont(new java.awt.Font("Raleway", 0, 48));
-        connectClient();
+//        connectClient();
+        this.clientObj = clientObj;     
         initComponents();
         this.setLocation(Toolkit.getDefaultToolkit().getScreenSize().width/2 - this.getWidth()/2,
                         Toolkit.getDefaultToolkit().getScreenSize().height/2 - this.getHeight()/2);
@@ -34,7 +35,7 @@ public class LoginPage extends javax.swing.JFrame {
     
     private void connectClient(){
         try{
-            clientObj = new ChatClient(this);
+            clientObj = new ChatClient();
         }catch(IOException e){
             System.out.println(e);
         }
@@ -386,7 +387,6 @@ public class LoginPage extends javax.swing.JFrame {
            String email = txtEmail.getText();
            String password = txtPassword.getText();
 
-    //        System.out.println(username + password);
            if(!"".equalsIgnoreCase(email) && !"".equalsIgnoreCase(password)){
                clientObj.signUp(email, password);
            } 
@@ -473,7 +473,7 @@ public class LoginPage extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new LoginPage().setVisible(true);
+//                new LoginPage().setVisible(true);
             }
         });
     }

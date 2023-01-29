@@ -3,10 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/validation/ValidateEmail.java</file>
-            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/sql/DBConnect.java</file>
             <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/gui/LoginPage.java</file>
+            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/gui/ChatFrame.java</file>
             <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/MessageHandler.java</file>
+            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/ChatServer.java</file>
             <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/ChatClient.java</file>
             <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/ClientReceive.java</file>
             <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/ServerReceive.java</file>

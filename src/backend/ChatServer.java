@@ -11,8 +11,6 @@ import sql.DBConnect;
 
 public class ChatServer{
         private Connection conn;
-	private PrintWriter writeStream;
-	private BufferedReader readStream;
 	private ServerSocket s;
 	private Map<String, Socket> clients;
 
@@ -48,15 +46,13 @@ public class ChatServer{
 
 	public void acceptClients()throws IOException{
 		while(true){
-			Socket clientSocket = s.accept();
-			readStream = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-			writeStream = new PrintWriter(clientSocket.getOutputStream(), true);
+                    Socket clientSocket = s.accept();
 
 //			System.out.println("Client has been connected waiting for name.");
 //			String clientName = acceptName(readStream, writeStream);
 //			if(clientName != null){
 //				clients.put(clientName, clientSocket);
-                        new ServerReceive(clientSocket, readStream, writeStream, this).start();		
+                    new ServerReceive(clientSocket, this).start();		
 //			}	
 		}
 	}

@@ -29,9 +29,18 @@ public class MessageHandler{
         }
         public static boolean parseLoginStatus(String message){
             int index = message.indexOf("=");
-            boolean loginStatus = Boolean.parseBoolean(message.substring(index+1, message.length()));
+            String str = message.substring(index+1, message.length());
+            String[] statusArr = str.split(":", 2);
+            boolean loginStatus = Boolean.parseBoolean(statusArr[0]);
             
             return loginStatus;
+        }
+        public static String parseLoginMessage(String message){
+            int index = message.indexOf("=");
+            String str = message.substring(index+1, message.length());
+            String[] statusArr = str.split(":", 2);
+            
+            return statusArr[1];
         }
         public static User parseUserCredentials(String message){
             int index = message.indexOf("=");
