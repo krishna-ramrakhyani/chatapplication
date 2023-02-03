@@ -13,4 +13,6 @@ public interface CommunicationHelperConstants {
     public static final int SIGNUP = 2;
     public static final int MESSAGE = 3;
     public static final int EXIT = 4;
+    public static final int USERLIST = 5;
+    public static final int USERSTATUS = 6;
 }

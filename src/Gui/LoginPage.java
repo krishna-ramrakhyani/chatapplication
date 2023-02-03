@@ -106,6 +106,7 @@ public class LoginPage extends javax.swing.JFrame {
         txtEmail.setFont(new java.awt.Font("Ebrima", 0, 20)); // NOI18N
         txtEmail.setForeground(new java.awt.Color(129, 255, 217));
         txtEmail.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        txtEmail.setCaretColor(new java.awt.Color(129, 255, 217));
         txtEmail.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtEmailFocusGained(evt);
@@ -129,6 +130,7 @@ public class LoginPage extends javax.swing.JFrame {
         txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         txtPassword.setForeground(new java.awt.Color(129, 255, 217));
         txtPassword.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        txtPassword.setCaretColor(new java.awt.Color(129, 255, 217));
         txtPassword.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtPasswordFocusGained(evt);
@@ -334,11 +336,11 @@ public class LoginPage extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
     
     private void txtPasswordFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusGained
-//        jSepPassword.setForeground(new java.awt.Color(129, 255, 217));
+            jSepUsername.setForeground(new java.awt.Color(129, 255, 217));
     }//GEN-LAST:event_txtPasswordFocusGained
 
     private void txtPasswordFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtPasswordFocusLost
-//        jSepPassword.setForeground(new java.awt.Color(60, 63, 65));
+        jSepUsername.setForeground(new java.awt.Color(41, 50, 58));
     }//GEN-LAST:event_txtPasswordFocusLost
 
     private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPasswordActionPerformed
@@ -374,12 +376,12 @@ public class LoginPage extends javax.swing.JFrame {
 
     private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
         //        jSepUsername.setForeground(new java.awt.Color(60, 63, 65));
-        jSepUsername.setBackground(new java.awt.Color(129, 255, 217));
-        jSepUsername.setForeground(new java.awt.Color(129, 255, 217));
+//        jSepUsername.setBackground(new java.awt.Color(129, 255, 217));
+        jSepUsername.setForeground(new java.awt.Color(41, 50, 58));
     }//GEN-LAST:event_txtEmailFocusLost
 
     private void txtEmailFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusGained
-        //        jSepUsername.setForeground(new java.awt.Color(129, 255, 217));
+        jSepUsername.setForeground(new java.awt.Color(129, 255, 217));
     }//GEN-LAST:event_txtEmailFocusGained
 
     private void lblSignUpBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSignUpBtnMouseClicked

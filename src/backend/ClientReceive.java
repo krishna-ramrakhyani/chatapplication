@@ -16,6 +16,7 @@ public class ClientReceive extends Thread{
             this.serverRead = serverRead;
             this.refObj = refObj;
 	}
+        @Override
 	public void run(){
             try{
                 while(status){
@@ -26,9 +27,8 @@ public class ClientReceive extends Thread{
                             boolean loginStatus = MessageHandler.parseLoginStatus(str);
                             String statusMessage = MessageHandler.parseLoginMessage(str);
                             if(loginStatus){
-                                refObj.onLoginSuccessful(loginStatus);
+                                refObj.onLoginSuccessful(loginStatus, statusMessage);
                             }else{
-//                                System.out.println("please signup");
                                 if("already logged in".equals(statusMessage)){
                                     System.out.println("already logged in");
                                     JOptionPane.showMessageDialog(null, "Already Logged in", "Error", JOptionPane.ERROR_MESSAGE);
@@ -44,11 +44,23 @@ public class ClientReceive extends Thread{
                             break;
                         case CommunicationHelperConstants.SIGNUP:
                             boolean signUpStatus = MessageHandler.parseLoginStatus(str);
+                            String signUpStatusMessage = MessageHandler.parseLoginMessage(str);
                             if(signUpStatus){
-                                refObj.onSignUpSuccessful(signUpStatus);
+                                refObj.onSignUpSuccessful(signUpStatus, signUpStatusMessage);
                             }else{
                                 JOptionPane.showMessageDialog(null, "User account already exists", "Error", JOptionPane.ERROR_MESSAGE);
                             }
+                            break;
+                        case CommunicationHelperConstants.USERLIST:
+                            HashMap<String, Boolean> users = MessageHandler.parseUsers(str);
+//                            List<String> users = MessageHandler.parseUsers(str);
+                            refObj.c.addUsers(users);
+                            break;
+                        case CommunicationHelperConstants.USERSTATUS:
+                            String username = MessageHandler.parseUserStatusMessage(str);
+                            boolean userStatus = MessageHandler.parseUserStatus(str);
+                            refObj.c.changeUserOnlineStatus(username, userStatus);
+                            break;
                     }
                 }        
             }catch(IOException e){

@@ -15,6 +15,7 @@ public class ServerReceive extends Thread{
 	BufferedReader readStream;
 	PrintWriter writeStream;
 	Map<String, Socket> clients;
+        Map<String, Boolean> users;
 	String str, name = "";
         Connection conn;
         boolean status = true;
@@ -23,6 +24,7 @@ public class ServerReceive extends Thread{
 		this.clientSocket = clientSocket;
                 conn = DBConnect.getConnection();
 		clients = refObj.getClients();
+                users = refObj.getUsers();
                 initialize();
 	}
         private void initialize(){
@@ -33,6 +35,20 @@ public class ServerReceive extends Thread{
                 System.out.println(e);
             }
             
+        }
+        private void broadcastNewLoggedInUser(String username)throws IOException{
+            for (String user : clients.keySet()) {
+                Socket userSocket = clients.get(user);
+                String statusString = MessageHandler.prepareUserStatusMessage(username, true);
+                new PrintWriter(userSocket.getOutputStream(), true).println(statusString);
+            }
+        }
+        private void broadcastNewLoggedOutUser(String username)throws IOException{
+            for (String user : clients.keySet()) {
+                Socket userSocket = clients.get(user);
+                String statusString = MessageHandler.prepareUserStatusMessage(username, false);
+                new PrintWriter(userSocket.getOutputStream(), true).println(statusString);
+            }
         }
         private boolean signup(User user){
             boolean signUpSuccessful = false;
@@ -56,6 +72,20 @@ public class ServerReceive extends Thread{
                 System.out.println(e);
             }
             return signUpSuccessful;
+        }
+        private String sendUsers(){
+            String usersString = null;
+            for (String user : users.keySet()) {
+                if (user.equals(name)) {
+                    continue;
+                }
+                if(usersString == null){
+                    usersString = user + ":" + users.get(user);
+                }else{
+                    usersString += ", " + user + ":" + users.get(user);
+                }
+            }
+            return CommunicationHelperConstants.USERLIST + "=" + (usersString);
         }
         private boolean login(User user){
             boolean loginSuccessful = false;
@@ -96,7 +126,10 @@ public class ServerReceive extends Thread{
                                 boolean success = login(user);
                                 if(success){
                                     System.out.println("dekh dekh");
-                                    writeStream.println(makeLoginResultString(success, "success"));
+                                    writeStream.println(makeLoginResultString(success, user.email));
+                                    users.replace(user.email, true);
+                                    writeStream.println(sendUsers());
+                                    broadcastNewLoggedInUser(user.email);
                                     clients.put(name, clientSocket);
                                 }else if(loginStatus){
                                     writeStream.println(makeLoginResultString(!loginStatus, "already logged in"));
@@ -107,6 +140,8 @@ public class ServerReceive extends Thread{
                             case CommunicationHelperConstants.EXIT:
                                 status = false;
                                 writeStream.println(MessageHandler.prepareExitMessage());
+                                users.replace(name, false);
+                                broadcastNewLoggedOutUser(name);
                                 clients.remove(name);
                                 break;
                             case CommunicationHelperConstants.SIGNUP:
@@ -114,7 +149,7 @@ public class ServerReceive extends Thread{
                                 boolean signUpSuccess = signup(newUser);
                                 
                                 if(signUpSuccess){
-                                    writeStream.println(makeSignUpResultString(signUpSuccess, "success"));
+                                    writeStream.println(makeSignUpResultString(signUpSuccess, newUser.email));
                                     clients.put(name, clientSocket);
                                 }else{
                                     writeStream.println(makeSignUpResultString(signUpSuccess, "exists"));
