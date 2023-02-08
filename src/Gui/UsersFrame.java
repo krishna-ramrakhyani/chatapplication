@@ -7,6 +7,7 @@ package gui;
 import backend.ChatClient;
 import backend.MessageHandler;
 import events.ContactMouseListener;
+import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.io.IOException;
 import java.util.*;
@@ -82,6 +83,10 @@ public class UsersFrame extends javax.swing.JFrame {
         System.out.println(usersList);
         for(String user : usersList.keySet()){
             System.out.println(user);
+            if(usersList.size() > 8){
+                jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+                lblUserList.setPreferredSize(new Dimension(lblUserList.getWidth(), lblUserList.getHeight()+100));
+            }
             ContactPanel c = new ContactPanel(user);
             c.setBounds(0, j, lblUserList.getWidth(), 88);
             ChatPanel newUser = new ChatPanel(user, this);
@@ -102,10 +107,6 @@ public class UsersFrame extends javax.swing.JFrame {
             j+=88;
         }
     }
-    public void sendMessage(String message){
-        
-        
-    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -123,8 +124,9 @@ public class UsersFrame extends javax.swing.JFrame {
         lblEmail = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
         lblUserList = new javax.swing.JPanel();
-        jSeparator3 = new javax.swing.JSeparator();
+        jSeparator2 = new javax.swing.JSeparator();
         pnlChatFrame = new javax.swing.JPanel();
         jSeparator1 = new javax.swing.JSeparator();
 
@@ -223,42 +225,54 @@ public class UsersFrame extends javax.swing.JFrame {
                 .addGap(22, 22, 22))
         );
 
+        jScrollPane2.setBorder(null);
+        jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
         lblUserList.setBackground(new java.awt.Color(18, 28, 37));
 
         javax.swing.GroupLayout lblUserListLayout = new javax.swing.GroupLayout(lblUserList);
         lblUserList.setLayout(lblUserListLayout);
         lblUserListLayout.setHorizontalGroup(
             lblUserListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 396, Short.MAX_VALUE)
+            .addGap(0, 394, Short.MAX_VALUE)
         );
         lblUserListLayout.setVerticalGroup(
             lblUserListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 635, Short.MAX_VALUE)
+            .addGap(0, 711, Short.MAX_VALUE)
         );
 
-        jSeparator3.setForeground(new java.awt.Color(102, 102, 102));
+        jScrollPane2.setViewportView(lblUserList);
+
+        jSeparator2.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator2.setMinimumSize(new java.awt.Dimension(50, 2));
+        jSeparator2.setPreferredSize(new java.awt.Dimension(50, 2));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(lblUserList, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jSeparator3)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane2)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(1, 1, 1))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(10, 10, 10)
-                .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(4, 4, 4)
+                .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(2, 2, 2)
-                .addComponent(lblUserList, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                .addGap(0, 0, 0))
         );
 
         pnlChatFrame.setBackground(new java.awt.Color(11, 20, 26));
 
-        jSeparator1.setForeground(new java.awt.Color(102, 102, 102));
+        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
         javax.swing.GroupLayout pnlChatFrameLayout = new javax.swing.GroupLayout(pnlChatFrame);
@@ -267,7 +281,7 @@ public class UsersFrame extends javax.swing.JFrame {
             pnlChatFrameLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlChatFrameLayout.createSequentialGroup()
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 938, Short.MAX_VALUE))
+                .addContainerGap(939, Short.MAX_VALUE))
         );
         pnlChatFrameLayout.setVerticalGroup(
             pnlChatFrameLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -382,8 +396,9 @@ public class UsersFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JSeparator jSeparator3;
+    private javax.swing.JSeparator jSeparator2;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblToClose;
     private javax.swing.JPanel lblUserList;

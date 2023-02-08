@@ -30,7 +30,7 @@ public class ChatPanel extends javax.swing.JPanel {
         this.email = email;
         messages = new ArrayList<MessagePanel>();
         initComponents();
-        lblEmail.setText(email);
+        lblEmailTxt.setText(email);
         txtUserMsg.addFocusListener(new PlaceholderFocusListener(txtUserMsg, "Enter Message"));
         lblSend.addMouseListener(new SendButtonMouseListener(txtUserMsg, this));
     }
@@ -45,7 +45,8 @@ public class ChatPanel extends javax.swing.JPanel {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        lblEmail = new javax.swing.JLabel();
+        lblEmailIcon = new javax.swing.JLabel();
+        lblEmailTxt = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         lblSend = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -61,11 +62,14 @@ public class ChatPanel extends javax.swing.JPanel {
         jPanel1.setBackground(new java.awt.Color(34, 44, 53));
         jPanel1.setPreferredSize(new java.awt.Dimension(0, 66));
 
-        lblEmail.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        lblEmail.setForeground(new java.awt.Color(204, 204, 204));
-        lblEmail.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/user.png"))); // NOI18N
-        lblEmail.setText("jLabel3");
-        lblEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblEmailIcon.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
+        lblEmailIcon.setForeground(new java.awt.Color(204, 204, 204));
+        lblEmailIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/user50.png"))); // NOI18N
+        lblEmailIcon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        lblEmailTxt.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
+        lblEmailTxt.setForeground(new java.awt.Color(204, 204, 204));
+        lblEmailTxt.setText("jLabel1");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -73,24 +77,42 @@ public class ChatPanel extends javax.swing.JPanel {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblEmail)
+                .addComponent(lblEmailIcon)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblEmailTxt)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, 0)
-                .addComponent(lblEmail)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(8, 8, 8)
+                        .addComponent(lblEmailIcon))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(21, 21, 21)
+                        .addComponent(lblEmailTxt)))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
 
         jPanel2.setBackground(new java.awt.Color(34, 44, 53));
 
-        lblSend.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/send.png"))); // NOI18N
+        lblSend.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/icons8-send-message-55.png"))); // NOI18N
         lblSend.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
+        jScrollPane2.setBorder(null);
+        jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+        txtUserMsg.setBackground(new java.awt.Color(42, 57, 66));
         txtUserMsg.setColumns(20);
+        txtUserMsg.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
+        txtUserMsg.setForeground(new java.awt.Color(204, 204, 204));
+        txtUserMsg.setLineWrap(true);
         txtUserMsg.setRows(5);
+        txtUserMsg.setWrapStyleWord(true);
+        txtUserMsg.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        txtUserMsg.setCaretColor(new java.awt.Color(204, 204, 204));
         jScrollPane2.setViewportView(txtUserMsg);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -114,6 +136,7 @@ public class ChatPanel extends javax.swing.JPanel {
                 .addGap(10, 10, 10))
         );
 
+        jScrollPane1.setBorder(null);
         jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
@@ -124,11 +147,11 @@ public class ChatPanel extends javax.swing.JPanel {
         pnlMessage.setLayout(pnlMessageLayout);
         pnlMessageLayout.setHorizontalGroup(
             pnlMessageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 940, Short.MAX_VALUE)
+            .addGap(0, 942, Short.MAX_VALUE)
         );
         pnlMessageLayout.setVerticalGroup(
             pnlMessageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 571, Short.MAX_VALUE)
+            .addGap(0, 573, Short.MAX_VALUE)
         );
 
         jScrollPane1.setViewportView(pnlMessage);
@@ -182,7 +205,8 @@ public class ChatPanel extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblEmailIcon;
+    private javax.swing.JLabel lblEmailTxt;
     private javax.swing.JLabel lblSend;
     private javax.swing.JPanel pnlMessage;
     private javax.swing.JTextArea txtUserMsg;

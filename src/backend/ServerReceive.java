@@ -158,7 +158,6 @@ public class ServerReceive extends Thread{
                                 if(signUpSuccess){
                                     writeStream.println(makeSignUpResultString(signUpSuccess, newUser.email));
                                     users.put(newUser.email, true);
-//                                    users.replace(newUser.email, true);
                                     writeStream.println(sendUsers());
                                     
                                     broadcastNewLoggedInUser(newUser.email);
