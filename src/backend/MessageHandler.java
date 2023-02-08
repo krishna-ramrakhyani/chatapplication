@@ -11,14 +11,32 @@ public class MessageHandler{
 		Matcher m = p.matcher(jsonString);
 		List<String> arr = new ArrayList<>();
 		if(m.matches()){
-			arr.add(m.group(1));
-			arr.add(m.group(2));
+                    arr.add(m.group(1));
+                    arr.add(m.group(2));
 		}
 
 		return arr;
 	}
         public static String prepareUserStatusMessage(String username, boolean status){
             return CommunicationHelperConstants.USERSTATUS + "=" + username + ":" + status;
+        }
+        public static String prepareUserReceiveMessage(String message, String sender){
+            return CommunicationHelperConstants.MESSAGE + "=" + sender + ":" + message;
+        }
+        public static String[] parseUserReceiveMessage(String message){
+            int index = message.indexOf("=");
+            String str = message.substring(index+1, message.length());
+            String[] arr = str.split(":", 2);
+            return arr;
+        }
+        public static String prepareUserSendMessage(String message, String receiver, String sender){
+            return CommunicationHelperConstants.MESSAGE + "=" + sender + ":" + receiver + ":" + message;
+        }
+        public static String[] parseUserSendMessage(String message){
+            int index = message.indexOf("=");
+            String str = message.substring(index+1, message.length());
+            String[] arr = str.split(":", 3);
+            return arr;
         }
         public static boolean parseUserStatus(String message){
             int index = message.indexOf("=");
@@ -84,9 +102,9 @@ public class MessageHandler{
             return usersMap;
         }
 	// It will convert string into json string
-	public static JSONObject stringify(String receiverName, String msg){
-		String str1 = "\"name\": " + "\"" + receiverName + "\"";
-		String str2 = "\"message\": " + "\"" + msg + "\"";
-		return new JSONObject(str1, str2); 
+	public static String stringify(String receiverName, String msg){
+		String nameStr = "\"name\": " + "\"" + receiverName + "\"";
+		String msgStr = "\"message\": " + "\"" + msg + "\"";
+		return "{" + nameStr + ", " + msgStr + "}"; 
 	}
 }

@@ -18,6 +18,7 @@ public class ServerReceive extends Thread{
         Map<String, Boolean> users;
 	String str, name = "";
         Connection conn;
+        ChatServer refObj;
         boolean status = true;
         boolean loginStatus = false;
 	public ServerReceive(Socket clientSocket, ChatServer refObj){
@@ -25,6 +26,7 @@ public class ServerReceive extends Thread{
                 conn = DBConnect.getConnection();
 		clients = refObj.getClients();
                 users = refObj.getUsers();
+                this.refObj = refObj;
                 initialize();
 	}
         private void initialize(){
@@ -86,6 +88,11 @@ public class ServerReceive extends Thread{
                 }
             }
             return CommunicationHelperConstants.USERLIST + "=" + (usersString);
+        }
+        private void sendMessage(String message, String email, String sender)throws IOException{
+            Socket clientSocket = clients.get(email);
+            String str = MessageHandler.prepareUserReceiveMessage(message, sender);
+            new PrintWriter(clientSocket.getOutputStream(), true).println(str);
         }
         private boolean login(User user){
             boolean loginSuccessful = false;
@@ -150,30 +157,26 @@ public class ServerReceive extends Thread{
                                 
                                 if(signUpSuccess){
                                     writeStream.println(makeSignUpResultString(signUpSuccess, newUser.email));
+                                    refObj.loadUsers();
+                                    users.replace(newUser.email, true);
+                                    writeStream.println(sendUsers());
+                                    broadcastNewLoggedInUser(newUser.email);
                                     clients.put(name, clientSocket);
                                 }else{
                                     writeStream.println(makeSignUpResultString(signUpSuccess, "exists"));
                                 }
+                                break;
+                            case CommunicationHelperConstants.MESSAGE:
+                                String[] arr = MessageHandler.parseUserSendMessage(str);
+                                sendMessage(arr[2], arr[1], arr[0]);
+                                break;
                         }
-//				if(str.equals("exit")){
-//					writeStream.println(str);
-//					clients.remove(name);
-//					break;
-//				}else if(str != null){
-//					System.out.println(str);
-//					List<String> arr = MessageHandler.parse(str);
-//            		String receiverName = arr.get(0);
-//            		str = name + ": " + arr.get(1);
-//            		System.out.println(str);
-//            		new ServerSend(clients.get(receiverName), str).start();
-//				}
                     }
-//			System.out.println("Client " + name + " disconnected");
                     readStream.close();
                     clientSocket.close();
 		}catch(IOException e){
                     e.printStackTrace();
-			System.out.println(e);
+                    System.out.println(e);
 		}	
 	}
 }

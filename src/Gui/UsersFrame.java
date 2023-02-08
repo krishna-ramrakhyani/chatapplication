@@ -5,10 +5,12 @@
 package gui;
 
 import backend.ChatClient;
-import java.awt.FlowLayout;
+import backend.MessageHandler;
+import events.ContactMouseListener;
 import java.awt.Toolkit;
 import java.io.IOException;
 import java.util.*;
+import javax.swing.JPanel;
 
 /**
  *
@@ -16,24 +18,42 @@ import java.util.*;
  */
 public class UsersFrame extends javax.swing.JFrame {
     ChatClient clientObj;
+    String email;
     HashMap<String, ContactPanel> contacts;
+    public Map<String, ChatPanel> chatWindows;
     HashMap<String, Boolean> usersList;
     int mouseX;
     int mouseY;
+    int sendMessageX = 590;
+    int reciveMessageX = 10;
+    int messageY = 10;
     /**
      * Creates new form ChatFrame
      */
     public UsersFrame(ChatClient clientObj, String email) {
         this.clientObj = clientObj;
+        this.email = email;
         initComponents();
         this.setLocation(Toolkit.getDefaultToolkit().getScreenSize().width/2 - this.getWidth()/2,
                         Toolkit.getDefaultToolkit().getScreenSize().height/2 - this.getHeight()/2);
         lblEmail.setText(email);
+        chatWindows = new HashMap<>();
         setVisible(true);
     }
-    
+    public void sendMessage(String message, String username){
+        System.out.println(MessageHandler.prepareUserSendMessage(message, username, email));
+        clientObj.send(MessageHandler.prepareUserSendMessage(message, username, email));
+    }
+    public void receiveMessage(String message, String sender){
+        System.out.println("hi from receive " + email);
+        System.out.println(chatWindows);
+        ChatPanel myPanel = chatWindows.get(sender);
+        MessagePanel messagePanel = myPanel.addMessage(message, false);
+        myPanel.showMessage(messagePanel);
+    }
     public void addUsers(HashMap<String, Boolean> users){
         this.usersList = users;
+        System.out.println(users);
         makeListUI();
     }
     public void changeUserOnlineStatus(String username, boolean status){
@@ -44,9 +64,15 @@ public class UsersFrame extends javax.swing.JFrame {
     public void makeListUI(){
         int j = 0;
         contacts = new HashMap<>();
+        System.out.println(usersList);
         for(String user : usersList.keySet()){
+            System.out.println(user);
             ContactPanel c = new ContactPanel(user);
+            System.out.println(user + " " + c);
             c.setBounds(0, j, lblUserList.getWidth(), 88);
+            ChatPanel newUser = new ChatPanel(user, this);
+            chatWindows.put(user, newUser);
+            c.addMouseListener(new ContactMouseListener(user, this));
             contacts.put(user, c);
             boolean status = usersList.get(user);
             if(status){
@@ -58,17 +84,13 @@ public class UsersFrame extends javax.swing.JFrame {
             
             lblUserList.add(c);
             c.setVisible(true);
+            this.validate();
             j+=88;
         }
-//        contacts = new HashMap<>();
-//        for(int i=0, j=0; i<usersList.size(); i++, j+=88){
-//            ContactPanel c = new ContactPanel(usersList.get(i));
-//            c.setBounds(0, j, lblUserList.getWidth(), 88);
-//            contacts.put(usersList.get(i), c);
-//            
-//            lblUserList.add(c);
-//            c.setVisible(true);
-//        }
+    }
+    public void sendMessage(String message){
+        
+        
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -87,16 +109,13 @@ public class UsersFrame extends javax.swing.JFrame {
         lblEmail = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
         lblUserList = new javax.swing.JPanel();
         jSeparator3 = new javax.swing.JSeparator();
         pnlChatFrame = new javax.swing.JPanel();
         jSeparator1 = new javax.swing.JSeparator();
-        jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
-        setMaximumSize(new java.awt.Dimension(1263, 763));
         setMinimumSize(new java.awt.Dimension(1263, 763));
         setUndecorated(true);
 
@@ -190,14 +209,6 @@ public class UsersFrame extends javax.swing.JFrame {
                 .addGap(22, 22, 22))
         );
 
-        jTextField2.setBackground(new java.awt.Color(42, 57, 66));
-        jTextField2.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        jTextField2.setForeground(new java.awt.Color(204, 204, 204));
-        jTextField2.setText("Search Contact");
-        jTextField2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        jTextField2.setCaretColor(new java.awt.Color(204, 204, 204));
-        jTextField2.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
-
         lblUserList.setBackground(new java.awt.Color(18, 28, 37));
 
         javax.swing.GroupLayout lblUserListLayout = new javax.swing.GroupLayout(lblUserList);
@@ -208,7 +219,7 @@ public class UsersFrame extends javax.swing.JFrame {
         );
         lblUserListLayout.setVerticalGroup(
             lblUserListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 635, Short.MAX_VALUE)
         );
 
         jSeparator3.setForeground(new java.awt.Color(102, 102, 102));
@@ -218,10 +229,6 @@ public class UsersFrame extends javax.swing.JFrame {
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jTextField2)
-                .addContainerGap())
             .addComponent(lblUserList, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jSeparator3)
         );
@@ -229,8 +236,6 @@ public class UsersFrame extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(10, 10, 10)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
                 .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(2, 2, 2)
@@ -242,26 +247,18 @@ public class UsersFrame extends javax.swing.JFrame {
         jSeparator1.setForeground(new java.awt.Color(102, 102, 102));
         jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/Screenshot 2023-01-25 160931.png"))); // NOI18N
-
         javax.swing.GroupLayout pnlChatFrameLayout = new javax.swing.GroupLayout(pnlChatFrame);
         pnlChatFrame.setLayout(pnlChatFrameLayout);
         pnlChatFrameLayout.setHorizontalGroup(
             pnlChatFrameLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlChatFrameLayout.createSequentialGroup()
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jLabel4)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(0, 938, Short.MAX_VALUE))
         );
         pnlChatFrameLayout.setVerticalGroup(
             pnlChatFrameLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlChatFrameLayout.createSequentialGroup()
-                .addGroup(pnlChatFrameLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jSeparator1)
-                    .addGroup(pnlChatFrameLayout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addComponent(jSeparator1, javax.swing.GroupLayout.DEFAULT_SIZE, 711, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -286,7 +283,9 @@ public class UsersFrame extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    public JPanel getChatPanel(){
+        return pnlChatFrame;
+    }
     private void lblToCloseMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblToCloseMouseClicked
         //        CustomDialog cObj = new CustomDialog(this, false){
             //            @Override
@@ -365,14 +364,12 @@ public class UsersFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator3;
-    private javax.swing.JTextField jTextField2;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblToClose;
     private javax.swing.JPanel lblUserList;

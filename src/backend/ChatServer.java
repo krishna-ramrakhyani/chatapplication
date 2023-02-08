@@ -15,7 +15,6 @@ public class ChatServer{
 	private ServerSocket s;
 	private Map<String, Socket> clients;
         private Map<String, Boolean> users;
-
 	public ChatServer(){
             try{   
                 initialize();
@@ -48,7 +47,7 @@ public class ChatServer{
                 users = new HashMap<String, Boolean>();
 	}
         
-        private void loadUsers(){
+        public void loadUsers(){
             try{
                 Statement stmt = conn.createStatement();
                 ResultSet rs = stmt.executeQuery("SELECT * FROM users");

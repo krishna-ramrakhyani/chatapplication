@@ -4,18 +4,35 @@
  */
 package gui;
 
+import java.awt.event.FocusListener;
+import events.PlaceholderFocusListener;
+import events.SendButtonMouseListener;
+import java.awt.Dimension;
+import java.awt.GridBagLayout;
+import java.util.ArrayList;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
 /**
  *
  * @author Krishna
  */
 public class ChatPanel extends javax.swing.JPanel {
-
+    UsersFrame refObj;
+    String email;
+    public ArrayList<MessagePanel> messages;
     /**
      * Creates new form ChatPanel
      */
-    public ChatPanel() {
+    public ChatPanel(String email, UsersFrame refObj) {
+        this.refObj = refObj;
+        this.email = email;
+        messages = new ArrayList<MessagePanel>();
         initComponents();
-        setVisible(true);
+        lblEmail.setText(email);
+        txtUserMsg.addFocusListener(new PlaceholderFocusListener(txtUserMsg, "Enter Message"));
+        lblSend.addMouseListener(new SendButtonMouseListener(txtUserMsg, this));
     }
 
     /**
@@ -27,26 +44,147 @@ public class ChatPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel2 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        lblEmail = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        lblSend = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtUserMsg = new javax.swing.JTextArea();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        pnlMessage = new javax.swing.JPanel();
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/Screenshot 2023-01-25 160931.png"))); // NOI18N
+        setBackground(new java.awt.Color(11, 20, 26));
+        setMaximumSize(new java.awt.Dimension(942, 717));
+        setMinimumSize(new java.awt.Dimension(942, 717));
+        setPreferredSize(new java.awt.Dimension(942, 717));
+
+        jPanel1.setBackground(new java.awt.Color(34, 44, 53));
+        jPanel1.setPreferredSize(new java.awt.Dimension(0, 66));
+
+        lblEmail.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
+        lblEmail.setForeground(new java.awt.Color(204, 204, 204));
+        lblEmail.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/user.png"))); // NOI18N
+        lblEmail.setText("jLabel3");
+        lblEmail.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblEmail)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, 0)
+                .addComponent(lblEmail)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel2.setBackground(new java.awt.Color(34, 44, 53));
+
+        lblSend.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/send.png"))); // NOI18N
+        lblSend.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        txtUserMsg.setColumns(20);
+        txtUserMsg.setRows(5);
+        jScrollPane2.setViewportView(txtUserMsg);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 783, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(42, 42, 42)
+                .addComponent(lblSend)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblSend))
+                .addGap(10, 10, 10))
+        );
+
+        jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+        pnlMessage.setBackground(new java.awt.Color(11, 20, 26));
+        pnlMessage.setAutoscrolls(true);
+
+        javax.swing.GroupLayout pnlMessageLayout = new javax.swing.GroupLayout(pnlMessage);
+        pnlMessage.setLayout(pnlMessageLayout);
+        pnlMessageLayout.setHorizontalGroup(
+            pnlMessageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 940, Short.MAX_VALUE)
+        );
+        pnlMessageLayout.setVerticalGroup(
+            pnlMessageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 571, Short.MAX_VALUE)
+        );
+
+        jScrollPane1.setViewportView(pnlMessage);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel2)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 942, Short.MAX_VALUE)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jScrollPane1)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jLabel2)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(jScrollPane1)
+                .addGap(0, 0, 0)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
     }// </editor-fold>//GEN-END:initComponents
-
-
+    public void showMessage(MessagePanel message){
+        if(messages.size() > 9){
+            jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+            pnlMessage.setPreferredSize(new Dimension(pnlMessage.getWidth(), pnlMessage.getHeight()+70));
+        }
+        message.setPreferredSize(new Dimension(286, 54));
+        if(message.isSender()){
+            message.setBounds(refObj.sendMessageX, refObj.messageY, 286, 54);
+        }else{
+            message.setBounds(refObj.reciveMessageX, refObj.messageY, 286, 54);
+        }
+        message.setVisible(true);
+        pnlMessage.add(message);
+        pnlMessage.validate();
+        pnlMessage.repaint();
+        jScrollPane1.validate();
+        refObj.messageY += message.getHeight() + 10;
+    }
+    public MessagePanel addMessage(String message, boolean isSender){
+        MessagePanel m = new MessagePanel(new Message(message, isSender));
+        messages.add(m);
+        return m;
+    }
+    public void sendMessage(String message){
+        refObj.sendMessage(message, email);
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblSend;
+    private javax.swing.JPanel pnlMessage;
+    private javax.swing.JTextArea txtUserMsg;
     // End of variables declaration//GEN-END:variables
 }

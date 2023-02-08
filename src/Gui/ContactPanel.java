@@ -10,11 +10,13 @@ package gui;
  */
 public class ContactPanel extends javax.swing.JPanel {
     
+    public String username;
     /**
      * Creates new form ContactPanel
      */
     public ContactPanel(String username) {
         initComponents();
+        this.username = username;
         lblStatus.setVisible(false);
         jLabel1.setText(username);
     }

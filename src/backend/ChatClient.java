@@ -17,8 +17,6 @@ public class ChatClient{
             login = new LoginPage(this);
             s = new Socket("127.0.0.1", 8765);
             initialize();
-//            giveName();
-//            new ClientSend(s, serverWrite).start();
             new ClientReceive(s, serverRead, this).start();
 	}
 	
@@ -49,18 +47,7 @@ public class ChatClient{
         public void exit()throws IOException{
             send(MessageHandler.prepareExitMessage());
         }
-        
-	public void giveName()throws IOException{
-		while(true){
-                    serverWrite.println(br.readLine());
-                    String str = serverRead.readLine();
-                    if(str.equalsIgnoreCase("client connected")){
-                            break;
-                    }
-		}
-		
-	}
-        
+          
         public String prepareLoginMessage(String email, String password){
             return CommunicationHelperConstants.LOGIN + "=" + email + ":" + password;
         }

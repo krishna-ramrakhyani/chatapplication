@@ -61,6 +61,10 @@ public class ClientReceive extends Thread{
                             boolean userStatus = MessageHandler.parseUserStatus(str);
                             refObj.c.changeUserOnlineStatus(username, userStatus);
                             break;
+                        case CommunicationHelperConstants.MESSAGE:
+                            String[] message = MessageHandler.parseUserReceiveMessage(str);
+                            refObj.c.receiveMessage(message[1], message[0]);
+                            break;
                     }
                 }        
             }catch(IOException e){

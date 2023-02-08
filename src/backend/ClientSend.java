@@ -23,8 +23,8 @@ public class ClientSend extends Thread{
 				}
         		System.out.println("Enter message you want to send: ");
         		msg = br.readLine();
-        		JSONObject json = MessageHandler.stringify(name, msg);
-        		serverWrite.println(json);
+//        		JSONObject json = MessageHandler.stringify(name, msg);
+//        		serverWrite.println(json);
 			}
 		}catch(IOException e){
 			System.out.println(e);
