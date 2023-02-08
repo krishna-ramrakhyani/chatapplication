@@ -30,6 +30,7 @@ public class ServerReceive extends Thread{
                 initialize();
 	}
         private void initialize(){
+            System.out.println("server started");
             try{
                 readStream = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
                 writeStream = new PrintWriter(clientSocket.getOutputStream(), true);

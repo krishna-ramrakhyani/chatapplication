@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package Gui;
+package gui;
 
 import backend.ChatClient;
 import java.awt.Toolkit;
@@ -351,13 +351,21 @@ public class LoginPage extends javax.swing.JFrame {
         if(isValid){
            String email = txtEmail.getText();
            String password = txtPassword.getText();
-
-    //        System.out.println(username + password);
+           
            if(!"".equalsIgnoreCase(email) && !"".equalsIgnoreCase(password)){
+               System.out.println(email + password);
                clientObj.login(email, password);
            } 
         }else{
-            JOptionPane.showMessageDialog(this, "Enter Valid Credentials", "Error!", JOptionPane.ERROR_MESSAGE);
+            CustomDialog cObj = new CustomDialog(this, false){
+                @Override
+                public void actions(String btnClicked, Object src){
+                    if(btnClicked.equals("OK")){
+                        dispose();
+                    }
+                }
+            };
+            cObj.showDialog("Enter Valid Credentials", "error", CustomDialog.OK_OPTION, CustomDialog.WARNING_ICON);
         }
         
     }//GEN-LAST:event_lblLoginBtnMouseClicked
@@ -393,7 +401,15 @@ public class LoginPage extends javax.swing.JFrame {
                clientObj.signUp(email, password);
            } 
         }else{
-            JOptionPane.showMessageDialog(this, "Enter Valid Credentials", "Error!", JOptionPane.ERROR_MESSAGE);
+            CustomDialog cObj = new CustomDialog(this, false){
+                @Override
+                public void actions(String btnClicked, Object src){
+                    if(btnClicked.equals("OK")){
+                        dispose();
+                    }
+                }
+            };
+            cObj.showDialog("Enter Valid Credentials", "error", CustomDialog.OK_OPTION, CustomDialog.WARNING_ICON);
         }
     }//GEN-LAST:event_lblSignUpBtnMouseClicked
 
@@ -406,22 +422,23 @@ public class LoginPage extends javax.swing.JFrame {
     }//GEN-LAST:event_lblSignUpBtnMouseExited
 
     private void lblToCloseMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblToCloseMouseClicked
-//        CustomDialog cObj = new CustomDialog(this, false){
-//            @Override
-//            public void actions(String btnClicked, Object src){
-//                if(btnClicked.equals("YES")){
-//                    System.exit(1);
-//                }else if(btnClicked.equals("NO")){
-                try{
-                    clientObj.exit();
-                    System.exit(1);
-                }catch(IOException e){
-                    System.out.println(e);
+        CustomDialog cObj = new CustomDialog(this, false){
+            @Override
+            public void actions(String btnClicked, Object src){
+                if(btnClicked.equals("YES")){
+                    try{
+                        clientObj.exit();
+                        System.exit(1);
+                    }catch(IOException e){
+                        System.out.println(e);
+                    }
+                }else if(btnClicked.equals("NO")){
+                    this.dispose();
                 }
-//                }
-//            }
-//        };
-//        cObj.showDialog("Are you Sure you want to close", "confirm?", CustomDialog.YES_NO_OPTION, CustomDialog.CONFIRM_ICON);
+            }
+        };
+        cObj.showDialog("Are you Sure you want to close", "confirm?", CustomDialog.YES_NO_OPTION, CustomDialog.CONFIRM_ICON);
+
     }//GEN-LAST:event_lblToCloseMouseClicked
 
     private void jPanel4MousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel4MousePressed

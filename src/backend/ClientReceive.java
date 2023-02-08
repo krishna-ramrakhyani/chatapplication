@@ -1,6 +1,7 @@
 package backend;
 
 import Helpers.CommunicationHelperConstants;
+import gui.CustomDialog;
 import java.io.*;
 import java.net.*;
 import java.util.*;
@@ -16,6 +17,17 @@ public class ClientReceive extends Thread{
             this.serverRead = serverRead;
             this.refObj = refObj;
 	}
+        private void initializeDialog(String message){
+            CustomDialog cObj = new CustomDialog(refObj.login, false){
+                @Override
+                public void actions(String btnClicked, Object src){
+                    if(btnClicked.equals("OK")){
+                        dispose();
+                    }
+                }
+            };
+            cObj.showDialog(message, "error", CustomDialog.OK_OPTION, CustomDialog.WARNING_ICON);
+        }
         @Override
 	public void run(){
             try{
@@ -30,11 +42,9 @@ public class ClientReceive extends Thread{
                                 refObj.onLoginSuccessful(loginStatus, statusMessage);
                             }else{
                                 if("already logged in".equals(statusMessage)){
-                                    System.out.println("already logged in");
-                                    JOptionPane.showMessageDialog(null, "Already Logged in", "Error", JOptionPane.ERROR_MESSAGE);
+                                    initializeDialog("Already Logged in");
                                 }else if("sign up".equals(statusMessage)){
-                                    System.out.println("Please sign up");
-                                    JOptionPane.showMessageDialog(null, "Please sign up", "Error", JOptionPane.ERROR_MESSAGE);
+                                    initializeDialog("Please sign up");
                                 }
                             }
                             break;
@@ -48,12 +58,11 @@ public class ClientReceive extends Thread{
                             if(signUpStatus){
                                 refObj.onSignUpSuccessful(signUpStatus, signUpStatusMessage);
                             }else{
-                                JOptionPane.showMessageDialog(null, "User account already exists", "Error", JOptionPane.ERROR_MESSAGE);
+                                initializeDialog("User account already exists");
                             }
                             break;
                         case CommunicationHelperConstants.USERLIST:
                             HashMap<String, Boolean> users = MessageHandler.parseUsers(str);
-//                            List<String> users = MessageHandler.parseUsers(str);
                             refObj.c.addUsers(users);
                             break;
                         case CommunicationHelperConstants.USERSTATUS:

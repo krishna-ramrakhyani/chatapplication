@@ -64,17 +64,20 @@ public class UsersFrame extends javax.swing.JFrame {
           if(c != null){
               c.changeOnlineStatus(status);
           }else{
-              ContactPanel newUser = new ContactPanel(username);
-              newUser.setBounds(0, j, lblUserList.getWidth(), 88);
-              ChatPanel chatPanel = new ChatPanel(username, this);
-              chatWindows.put(username, chatPanel);
-              newUser.addMouseListener(new ContactMouseListener(username, this));
-              contacts.put(username, newUser);
-              newUser.changeOnlineStatus(status);
-              lblUserList.add(newUser);
-              newUser.setVisible(true);
-              this.validate();
-              j+=88;
+              if(status){
+                  ContactPanel newUser = new ContactPanel(username);
+                  newUser.setBounds(0, j, lblUserList.getWidth(), 88);
+                  ChatPanel chatPanel = new ChatPanel(username, this);
+                  chatWindows.put(username, chatPanel);
+                  newUser.addMouseListener(new ContactMouseListener(username, this));
+                  contacts.put(username, newUser);
+                  newUser.changeOnlineStatus(status);
+                  lblUserList.add(newUser);
+                  newUser.setVisible(true);
+                  this.validate();
+                  j+=88;
+              }
+              
           }
           
     }
@@ -315,22 +318,22 @@ public class UsersFrame extends javax.swing.JFrame {
         return pnlChatFrame;
     }
     private void lblToCloseMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblToCloseMouseClicked
-        //        CustomDialog cObj = new CustomDialog(this, false){
-            //            @Override
-            //            public void actions(String btnClicked, Object src){
-                //                if(btnClicked.equals("YES")){
-                    //                    System.exit(1);
-                    //                }else if(btnClicked.equals("NO")){
+        CustomDialog cObj = new CustomDialog(this, false){
+            @Override
+            public void actions(String btnClicked, Object src){
+                if(btnClicked.equals("YES")){
                     try{
                         clientObj.exit();
                         System.exit(1);
                     }catch(IOException e){
                         System.out.println(e);
                     }
-                    //                }
-                //            }
-            //        };
-        //        cObj.showDialog("Are you Sure you want to close", "confirm?", CustomDialog.YES_NO_OPTION, CustomDialog.CONFIRM_ICON);
+                }else if(btnClicked.equals("NO")){
+                    this.dispose();
+                }
+            }
+        };
+        cObj.showDialog("Are you Sure you want to close", "confirm?", CustomDialog.YES_NO_OPTION, CustomDialog.CONFIRM_ICON);
     }//GEN-LAST:event_lblToCloseMouseClicked
 
     private void jPanel1MousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel1MousePressed

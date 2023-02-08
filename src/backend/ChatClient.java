@@ -1,6 +1,6 @@
 package backend;
 
-import Gui.LoginPage;
+import gui.LoginPage;
 import Helpers.CommunicationHelperConstants;
 import gui.UsersFrame;
 import java.io.*;
