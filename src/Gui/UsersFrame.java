@@ -27,6 +27,7 @@ public class UsersFrame extends javax.swing.JFrame {
     int sendMessageX = 590;
     int reciveMessageX = 10;
     int messageY = 10;
+    int j = 0;
     /**
      * Creates new form ChatFrame
      */
@@ -59,16 +60,29 @@ public class UsersFrame extends javax.swing.JFrame {
     public void changeUserOnlineStatus(String username, boolean status){
 //        int index = usersList.indexOf(username);
           ContactPanel c = contacts.get(username);
-          c.changeOnlineStatus(status);
+          if(c != null){
+              c.changeOnlineStatus(status);
+          }else{
+              ContactPanel newUser = new ContactPanel(username);
+              newUser.setBounds(0, j, lblUserList.getWidth(), 88);
+              ChatPanel chatPanel = new ChatPanel(username, this);
+              chatWindows.put(username, chatPanel);
+              newUser.addMouseListener(new ContactMouseListener(username, this));
+              contacts.put(username, newUser);
+              newUser.changeOnlineStatus(status);
+              lblUserList.add(newUser);
+              newUser.setVisible(true);
+              this.validate();
+              j+=88;
+          }
+          
     }
-    public void makeListUI(){
-        int j = 0;
+    public void makeListUI(){     
         contacts = new HashMap<>();
         System.out.println(usersList);
         for(String user : usersList.keySet()){
             System.out.println(user);
             ContactPanel c = new ContactPanel(user);
-            System.out.println(user + " " + c);
             c.setBounds(0, j, lblUserList.getWidth(), 88);
             ChatPanel newUser = new ChatPanel(user, this);
             chatWindows.put(user, newUser);
@@ -76,11 +90,11 @@ public class UsersFrame extends javax.swing.JFrame {
             contacts.put(user, c);
             boolean status = usersList.get(user);
             if(status){
+                System.out.println(status + " " + user);
                 c.changeOnlineStatus(status);
             }else{
                 c.changeOnlineStatus(false);
             }
-            System.out.println(user + " " + c);
             
             lblUserList.add(c);
             c.setVisible(true);
