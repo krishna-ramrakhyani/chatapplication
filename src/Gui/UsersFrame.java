@@ -53,16 +53,21 @@ public class UsersFrame extends javax.swing.JFrame {
         MessagePanel messagePanel = myPanel.addMessage(message, false);
         myPanel.showMessage(messagePanel);
     }
+    public void removeAllMessages(String sender){
+        ChatPanel myPanel = chatWindows.get(sender);
+        myPanel.removeMessages();
+    }
     public void addUsers(HashMap<String, Boolean> users){
         this.usersList = users;
         System.out.println(users);
         makeListUI();
     }
     public void changeUserOnlineStatus(String username, boolean status){
-//        int index = usersList.indexOf(username);
           ContactPanel c = contacts.get(username);
+          ChatPanel chat = chatWindows.get(username);
           if(c != null){
               c.changeOnlineStatus(status);
+              chat.changeOnlineStatus(status);
           }else{
               if(status){
                   ContactPanel newUser = new ContactPanel(username);
@@ -72,6 +77,7 @@ public class UsersFrame extends javax.swing.JFrame {
                   newUser.addMouseListener(new ContactMouseListener(username, this));
                   contacts.put(username, newUser);
                   newUser.changeOnlineStatus(status);
+                  chatPanel.changeOnlineStatus(status);
                   lblUserList.add(newUser);
                   newUser.setVisible(true);
                   this.validate();
@@ -100,8 +106,10 @@ public class UsersFrame extends javax.swing.JFrame {
             if(status){
                 System.out.println(status + " " + user);
                 c.changeOnlineStatus(status);
+                newUser.changeOnlineStatus(status);
             }else{
                 c.changeOnlineStatus(false);
+                newUser.changeOnlineStatus(false);
             }
             
             lblUserList.add(c);

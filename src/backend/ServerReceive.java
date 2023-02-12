@@ -22,12 +22,12 @@ public class ServerReceive extends Thread{
         boolean status = true;
         boolean loginStatus = false;
 	public ServerReceive(Socket clientSocket, ChatServer refObj){
-		this.clientSocket = clientSocket;
-                conn = DBConnect.getConnection();
-		clients = refObj.getClients();
-                users = refObj.getUsers();
-                this.refObj = refObj;
-                initialize();
+            this.clientSocket = clientSocket;
+            conn = DBConnect.getConnection();
+            clients = refObj.getClients();
+            users = refObj.getUsers();
+            this.refObj = refObj;
+            initialize();
 	}
         private void initialize(){
             System.out.println("server started");
@@ -92,8 +92,15 @@ public class ServerReceive extends Thread{
         }
         private void sendMessage(String message, String email, String sender)throws IOException{
             Socket clientSocket = clients.get(email);
-            String str = MessageHandler.prepareUserReceiveMessage(message, sender);
-            new PrintWriter(clientSocket.getOutputStream(), true).println(str);
+            String str = "";
+            if(clientSocket != null){
+                str = MessageHandler.prepareUserReceiveMessage(message, sender);
+                new PrintWriter(clientSocket.getOutputStream(), true).println(str);
+            }else{
+                str = CommunicationHelperConstants.MESSAGEERROR + "=" + email + ":" + "User is Offline";
+                writeStream.println(str);
+            }
+            
         }
         private boolean login(User user){
             boolean loginSuccessful = false;

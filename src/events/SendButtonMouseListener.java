@@ -31,10 +31,10 @@ public class SendButtonMouseListener extends MouseAdapter{
     @Override
     public void mouseClicked(MouseEvent e){
         if(!txtUserMsg.getText().isEmpty()){
-            String str = escapeNewline(txtUserMsg.getText());
-            MessagePanel message = refObj.addMessage(str, true);
+            MessagePanel message = refObj.addMessage(txtUserMsg.getText(), true);
             refObj.showMessage(message);
-            refObj.sendMessage(str);
+            refObj.sendMessage(txtUserMsg.getText());
+            txtUserMsg.setText("");
         }
     }
     public String escapeNewline(String message){

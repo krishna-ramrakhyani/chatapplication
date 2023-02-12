@@ -11,7 +11,7 @@ import java.util.regex.*;
  */
 public class ValidateEmail {
     public static boolean validateEmailId(String input){
-            String emailPatternString = "^[-A-Za-z]+([\\._A-Za-z0-9-\\+]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z0-9]{2,})$";
+            String emailPatternString = "^[-A-Za-z]+([\\._A-Za-z0-9-\\+]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[a-z]{3,})$";
             Pattern emailPattern = Pattern.compile(emailPatternString);
             Matcher emailMatcher = emailPattern.matcher(input);
             if(emailMatcher.matches()){

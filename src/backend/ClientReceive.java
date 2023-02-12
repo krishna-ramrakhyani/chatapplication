@@ -74,6 +74,11 @@ public class ClientReceive extends Thread{
                             String[] message = MessageHandler.parseUserReceiveMessage(str);
                             refObj.c.receiveMessage(message[1], message[0]);
                             break;
+                        case CommunicationHelperConstants.MESSAGEERROR:
+                            String[] error = MessageHandler.parseUserReceiveMessage(str);
+                            refObj.c.removeAllMessages(error[0]);
+                            initializeDialog(error[1]);
+                            break;
                     }
                 }        
             }catch(IOException e){

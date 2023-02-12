@@ -29,24 +29,12 @@ public class ContactMouseListener extends MouseAdapter{
         ChatPanel c = refObj.chatWindows.get(user.username);
         if(c != null){
             System.out.println("inside first if" + c.isVisible());
-//            if(!c.isVisible()){
-                System.out.println("inside second if");
-                makeChildComponentsDisable();
-                c.setBounds(0, 0, 942, 717);
-                refObj.getChatPanel().add(c);
-                c.setVisible(true);
-                refObj.getChatPanel().validate();
-//            }
+            makeChildComponentsDisable();
+            c.setBounds(0, 0, 942, 717);
+            refObj.getChatPanel().add(c);
+            c.setVisible(true);
+            refObj.getChatPanel().validate();
         }
-//        }else{
-//            ChatPanel newUser = new ChatPanel(email, refObj);
-//            refObj.chatWindows.put(email, newUser);
-//            makeChildComponentsDisable();
-//            newUser.setBounds(0, 0, 942, 717);
-//            refObj.getChatPanel().add(newUser);
-//            newUser.setVisible(true);
-//            refObj.getChatPanel().validate();
-//        }
     }
     
     public void makeChildComponentsDisable(){

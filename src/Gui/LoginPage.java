@@ -22,8 +22,6 @@ public class LoginPage extends javax.swing.JFrame {
      * Creates new form LoginPage
      */
     public LoginPage(ChatClient clientObj) {
-//        jLabel2.setFont(new java.awt.Font("Raleway", 0, 48));
-//        connectClient();
         this.clientObj = clientObj;     
         initComponents();
         this.setLocation(Toolkit.getDefaultToolkit().getScreenSize().width/2 - this.getWidth()/2,
@@ -33,13 +31,6 @@ public class LoginPage extends javax.swing.JFrame {
         setVisible(true);
     }
     
-    private void connectClient(){
-        try{
-            clientObj = new ChatClient();
-        }catch(IOException e){
-            System.out.println(e);
-        }
-    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

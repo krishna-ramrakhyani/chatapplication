@@ -33,8 +33,23 @@ public class ChatPanel extends javax.swing.JPanel {
         lblEmailTxt.setText(email);
         txtUserMsg.addFocusListener(new PlaceholderFocusListener(txtUserMsg, "Enter Message"));
         lblSend.addMouseListener(new SendButtonMouseListener(txtUserMsg, this));
+        lblStatus.setVisible(false);
     }
-
+    public void changeOnlineStatus(boolean status){
+        lblStatus.setVisible(status);
+    }
+    public void removeMessages(){
+        pnlMessage.removeAll();
+        
+//        for(MessagePanel m : messages){
+            messages.get(0).setVisible(false);
+            messages.remove(0);
+//        }
+        this.validate();
+        pnlMessage.validate();
+        pnlMessage.repaint();
+        refObj.messageY = 10;
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -47,6 +62,7 @@ public class ChatPanel extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         lblEmailIcon = new javax.swing.JLabel();
         lblEmailTxt = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         lblSend = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -71,6 +87,10 @@ public class ChatPanel extends javax.swing.JPanel {
         lblEmailTxt.setForeground(new java.awt.Color(204, 204, 204));
         lblEmailTxt.setText("jLabel1");
 
+        lblStatus.setFont(new java.awt.Font("Tahoma", 0, 15)); // NOI18N
+        lblStatus.setForeground(new java.awt.Color(204, 204, 204));
+        lblStatus.setText("online");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -79,19 +99,21 @@ public class ChatPanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(lblEmailIcon)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblEmailTxt)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblEmailTxt)
+                    .addComponent(lblStatus))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(8, 8, 8)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(8, 8, 8)
-                        .addComponent(lblEmailIcon))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(21, 21, 21)
-                        .addComponent(lblEmailTxt)))
+                        .addComponent(lblEmailTxt)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblStatus))
+                    .addComponent(lblEmailIcon))
                 .addContainerGap(8, Short.MAX_VALUE))
         );
 
@@ -208,6 +230,7 @@ public class ChatPanel extends javax.swing.JPanel {
     private javax.swing.JLabel lblEmailIcon;
     private javax.swing.JLabel lblEmailTxt;
     private javax.swing.JLabel lblSend;
+    private javax.swing.JLabel lblStatus;
     private javax.swing.JPanel pnlMessage;
     private javax.swing.JTextArea txtUserMsg;
     // End of variables declaration//GEN-END:variables
