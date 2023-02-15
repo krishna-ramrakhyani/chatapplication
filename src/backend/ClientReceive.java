@@ -50,6 +50,7 @@ public class ClientReceive extends Thread{
                             break;
                         case CommunicationHelperConstants.EXIT:
                             status = false;
+                            refObj.statusObj.stopReading();
                             s.close();
                             break;
                         case CommunicationHelperConstants.SIGNUP:
@@ -65,11 +66,11 @@ public class ClientReceive extends Thread{
                             HashMap<String, Boolean> users = MessageHandler.parseUsers(str);
                             refObj.c.addUsers(users);
                             break;
-                        case CommunicationHelperConstants.USERSTATUS:
-                            String username = MessageHandler.parseUserStatusMessage(str);
-                            boolean userStatus = MessageHandler.parseUserStatus(str);
-                            refObj.c.changeUserOnlineStatus(username, userStatus);
-                            break;
+//                        case CommunicationHelperConstants.USERSTATUS:
+//                            String username = MessageHandler.parseUserStatusMessage(str);
+//                            boolean userStatus = MessageHandler.parseUserStatus(str);
+//                            refObj.c.changeUserOnlineStatus(username, userStatus);
+//                            break;
                         case CommunicationHelperConstants.MESSAGE:
                             String[] message = MessageHandler.parseUserReceiveMessage(str);
                             refObj.c.receiveMessage(message[1], message[0]);

@@ -13,10 +13,13 @@ import sql.DBConnect;
 public class ChatServer{
         private Connection conn;
 	private ServerSocket s;
+        private ServerSocket messageServer;
 	private Map<String, Socket> clients;
         private Map<String, Boolean> users;
+        public Map<String, Socket> broadCastSockets;
 	public ChatServer(){
             try{   
+                
                 initialize();
                 createDatabase();
                 loadUsers();
@@ -41,10 +44,12 @@ public class ChatServer{
         }
         
 	public void  initialize()throws IOException{
-		s = new ServerSocket(8765);
-                conn = DBConnect.getConnection();
-		clients = new HashMap<String, Socket>();
-                users = new HashMap<String, Boolean>();
+            s = new ServerSocket(8765);
+            messageServer = new ServerSocket(8766);
+            conn = DBConnect.getConnection();
+            clients = new HashMap<String, Socket>();
+            broadCastSockets = new HashMap<String, Socket>();
+            users = new HashMap<String, Boolean>();
 	}
         
         public void loadUsers(){
@@ -59,22 +64,19 @@ public class ChatServer{
             }
         }
 	public void acceptClients()throws IOException{
-		while(true){
-                    Socket clientSocket = s.accept();
-
-//			System.out.println("Client has been connected waiting for name.");
-//			String clientName = acceptName(readStream, writeStream);
-//			if(clientName != null){
-//				clients.put(clientName, clientSocket);
-                    new ServerReceive(clientSocket, this).start();		
-//			}	
-		}
+            while(true){
+                Socket clientSocket = s.accept();
+                Socket userSocket = messageServer.accept();
+                new ServerReceive(clientSocket, userSocket, this).start();		
+            }
 	}
         
 	public Map<String, Socket> getClients(){
 		return this.clients;
 	}
-        
+        public Map<String, Socket> getBroadcastSockets(){
+            return this.broadCastSockets;
+        }
         public Map<String, Boolean> getUsers(){
 		return this.users;
 	}

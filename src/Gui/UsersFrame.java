@@ -68,7 +68,7 @@ public class UsersFrame extends javax.swing.JFrame {
           if(c != null){
               c.changeOnlineStatus(status);
               chat.changeOnlineStatus(status);
-          }else{
+          }else if(!username.equals(email)){
               if(status){
                   ContactPanel newUser = new ContactPanel(username);
                   newUser.setBounds(0, j, lblUserList.getWidth(), 88);
@@ -92,9 +92,10 @@ public class UsersFrame extends javax.swing.JFrame {
         System.out.println(usersList);
         for(String user : usersList.keySet()){
             System.out.println(user);
-            if(usersList.size() > 8){
-                jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-                lblUserList.setPreferredSize(new Dimension(lblUserList.getWidth(), lblUserList.getHeight()+100));
+            if(usersList.size() >= 8){
+                System.out.println("Scrollbar");
+                jspUsers.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+                lblUserList.setPreferredSize(new Dimension(lblUserList.getWidth(), lblUserList.getHeight()+10));
             }
             ContactPanel c = new ContactPanel(user);
             c.setBounds(0, j, lblUserList.getWidth(), 88);
@@ -135,7 +136,7 @@ public class UsersFrame extends javax.swing.JFrame {
         lblEmail = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        jspUsers = new javax.swing.JScrollPane();
         lblUserList = new javax.swing.JPanel();
         jSeparator2 = new javax.swing.JSeparator();
         pnlChatFrame = new javax.swing.JPanel();
@@ -236,9 +237,9 @@ public class UsersFrame extends javax.swing.JFrame {
                 .addGap(22, 22, 22))
         );
 
-        jScrollPane2.setBorder(null);
-        jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+        jspUsers.setBorder(null);
+        jspUsers.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jspUsers.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
         lblUserList.setBackground(new java.awt.Color(18, 28, 37));
 
@@ -253,7 +254,7 @@ public class UsersFrame extends javax.swing.JFrame {
             .addGap(0, 711, Short.MAX_VALUE)
         );
 
-        jScrollPane2.setViewportView(lblUserList);
+        jspUsers.setViewportView(lblUserList);
 
         jSeparator2.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator2.setMinimumSize(new java.awt.Dimension(50, 2));
@@ -266,7 +267,7 @@ public class UsersFrame extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane2)
+                    .addComponent(jspUsers)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(1, 1, 1))
         );
@@ -277,7 +278,7 @@ public class UsersFrame extends javax.swing.JFrame {
                 .addGap(4, 4, 4)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(2, 2, 2)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                .addComponent(jspUsers, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                 .addGap(0, 0, 0))
         );
 
@@ -407,9 +408,9 @@ public class UsersFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
+    private javax.swing.JScrollPane jspUsers;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblToClose;
     private javax.swing.JPanel lblUserList;

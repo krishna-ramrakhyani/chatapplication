@@ -11,22 +11,23 @@ import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import sql.DBConnect;
 public class ServerReceive extends Thread{
-	Socket clientSocket;
-	BufferedReader readStream;
-	PrintWriter writeStream;
-	Map<String, Socket> clients;
-        Map<String, Boolean> users;
-	String str, name = "";
-        Connection conn;
-        ChatServer refObj;
-        boolean status = true;
-        boolean loginStatus = false;
-	public ServerReceive(Socket clientSocket, ChatServer refObj){
+	private Socket clientSocket, broadcastSocket;
+	private BufferedReader readStream;
+	private PrintWriter writeStream;
+	private final Map<String, Socket> clients;
+        Map<String, Socket> tp;
+        private final Map<String, Boolean> users;
+	private String name = "";
+        private Connection conn;
+        private ChatServer refObj;
+        private boolean loginStatus = false;
+	public ServerReceive(Socket clientSocket, Socket broadcastSocket, ChatServer refObj){
             this.clientSocket = clientSocket;
+            this.broadcastSocket = broadcastSocket;
             conn = DBConnect.getConnection();
             clients = refObj.getClients();
             users = refObj.getUsers();
-            this.refObj = refObj;
+            tp = refObj.getBroadcastSockets();
             initialize();
 	}
         private void initialize(){
@@ -130,62 +131,68 @@ public class ServerReceive extends Thread{
         public String makeSignUpResultString(boolean resultState, String resultMessage){
             return CommunicationHelperConstants.SIGNUP + "=" + resultState + ":" + resultMessage;
         }
+        
 	public void run(){
-		try{
-                    while(status){
-                        str = readStream.readLine();
-                        int type = MessageHandler.parseMessageType(str);
-                        switch(type){
-                            case CommunicationHelperConstants.LOGIN:
-                                User user = MessageHandler.parseUserCredentials(str);
-                                boolean success = login(user);
-                                if(success){
-                                    System.out.println("dekh dekh");
-                                    writeStream.println(makeLoginResultString(success, user.email));
-                                    users.replace(user.email, true);
-                                    writeStream.println(sendUsers());
-                                    broadcastNewLoggedInUser(user.email);
-                                    clients.put(name, clientSocket);
-                                }else if(loginStatus){
-                                    writeStream.println(makeLoginResultString(!loginStatus, "already logged in"));
-                                }else{
-                                    writeStream.println(makeLoginResultString(success, "sign up"));
-                                }
-                                break;
-                            case CommunicationHelperConstants.EXIT:
-                                status = false;
-                                writeStream.println(MessageHandler.prepareExitMessage());
-                                users.replace(name, false);
-                                broadcastNewLoggedOutUser(name);
-                                clients.remove(name);
-                                break;
-                            case CommunicationHelperConstants.SIGNUP:
-                                User newUser = MessageHandler.parseUserCredentials(str);
-                                boolean signUpSuccess = signup(newUser);
+            try{
+                boolean status = true;
+                OnlineStatusChecker statusObj = new OnlineStatusChecker(refObj, tp, users);
+                while(status){
+                    String str = readStream.readLine();
+                    int type = MessageHandler.parseMessageType(str);
+                    switch(type){
+                        case CommunicationHelperConstants.LOGIN:
+                            User user = MessageHandler.parseUserCredentials(str);
+                            boolean success = login(user);
+                            if(success){
+                                System.out.println("dekh dekh");
+                                writeStream.println(makeLoginResultString(success, user.email));
+                                users.replace(user.email, true);
+                                writeStream.println(sendUsers());
                                 
-                                if(signUpSuccess){
-                                    writeStream.println(makeSignUpResultString(signUpSuccess, newUser.email));
-                                    users.put(newUser.email, true);
-                                    writeStream.println(sendUsers());
-                                    
-                                    broadcastNewLoggedInUser(newUser.email);
-                                    clients.put(newUser.email, clientSocket);
-                                    
-                                }else{
-                                    writeStream.println(makeSignUpResultString(signUpSuccess, "exists"));
-                                }
-                                break;
-                            case CommunicationHelperConstants.MESSAGE:
-                                String[] arr = MessageHandler.parseUserSendMessage(str);
-                                sendMessage(arr[2], arr[1], arr[0]);
-                                break;
-                        }
+                                statusObj.startChecking(user.email, broadcastSocket);
+                                clients.put(name, clientSocket);
+                            }else if(loginStatus){
+                                writeStream.println(makeLoginResultString(!loginStatus, "already logged in"));
+                            }else{
+                                writeStream.println(makeLoginResultString(success, "sign up"));
+                            }
+                            break;
+                        case CommunicationHelperConstants.EXIT:
+                            status = false;
+                            writeStream.println(MessageHandler.prepareExitMessage());
+                            users.replace(name, false);
+//                            broadcastNewLoggedOutUser(name);
+                            statusObj.stopChecking();
+                            clients.remove(name);
+                            break;
+                        case CommunicationHelperConstants.SIGNUP:
+                            User newUser = MessageHandler.parseUserCredentials(str);
+                            boolean signUpSuccess = signup(newUser);
+
+                            if(signUpSuccess){
+                                writeStream.println(makeSignUpResultString(signUpSuccess, newUser.email));
+                                users.put(newUser.email, true);
+                                writeStream.println(sendUsers());
+
+//                                broadcastNewLoggedInUser(newUser.email);
+                                statusObj.startChecking(newUser.email, broadcastSocket);
+                                clients.put(newUser.email, clientSocket);
+
+                            }else{
+                                writeStream.println(makeSignUpResultString(signUpSuccess, "exists"));
+                            }
+                            break;
+                        case CommunicationHelperConstants.MESSAGE:
+                            String[] arr = MessageHandler.parseUserSendMessage(str);
+                            sendMessage(arr[2], arr[1], arr[0]);
+                            break;
                     }
-                    readStream.close();
-                    clientSocket.close();
-		}catch(IOException e){
-                    e.printStackTrace();
-                    System.out.println(e);
-		}	
+                }
+                readStream.close();
+                clientSocket.close();
+            }catch(IOException e){
+                e.printStackTrace();
+                System.out.println(e);
+            }	
 	}
 }

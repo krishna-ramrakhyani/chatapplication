@@ -7,15 +7,17 @@ import java.io.*;
 import java.net.Socket;
 
 public class ChatClient{
-	private Socket s;
+	private Socket s, statusSocket;
 	private PrintWriter serverWrite;
 	private BufferedReader serverRead;
 	private BufferedReader br;
         LoginPage login;
         UsersFrame c;
+        ClientStatusReceiver statusObj;
 	public ChatClient()throws IOException{
             login = new LoginPage(this);
             s = new Socket("127.0.0.1", 8765);
+            statusSocket = new Socket("127.0.0.1", 8766);
             initialize();
             new ClientReceive(s, serverRead, this).start();
 	}
@@ -34,8 +36,9 @@ public class ChatClient{
         }
         public void onLoginSuccessful(boolean loginStatus, String email){
             login.dispose();
-            System.out.println("hii");
             c = new UsersFrame(this, email);
+            statusObj = new ClientStatusReceiver(c, statusSocket);
+            statusObj.startReading();
         }
         public void onSignUpSuccessful(boolean signUpStatus, String email){
             login.dispose();
