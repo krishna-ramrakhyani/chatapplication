@@ -40,20 +40,6 @@ public class ServerReceive extends Thread{
             }
             
         }
-        private void broadcastNewLoggedInUser(String username)throws IOException{
-            for (String user : clients.keySet()) {
-                Socket userSocket = clients.get(user);
-                String statusString = MessageHandler.prepareUserStatusMessage(username, true);
-                new PrintWriter(userSocket.getOutputStream(), true).println(statusString);
-            }
-        }
-        private void broadcastNewLoggedOutUser(String username)throws IOException{
-            for (String user : clients.keySet()) {
-                Socket userSocket = clients.get(user);
-                String statusString = MessageHandler.prepareUserStatusMessage(username, false);
-                new PrintWriter(userSocket.getOutputStream(), true).println(statusString);
-            }
-        }
         private boolean signup(User user){
             boolean signUpSuccessful = false;
             try{
@@ -161,7 +147,6 @@ public class ServerReceive extends Thread{
                             status = false;
                             writeStream.println(MessageHandler.prepareExitMessage());
                             users.replace(name, false);
-//                            broadcastNewLoggedOutUser(name);
                             statusObj.stopChecking();
                             clients.remove(name);
                             break;

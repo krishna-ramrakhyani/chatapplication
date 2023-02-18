@@ -22,12 +22,12 @@ public class MessagePanel extends javax.swing.JPanel {
         if(message.isSender()){
             sender = true;
             System.out.println("sender");
-            lblMsg.setBackground(new java.awt.Color(0, 92, 75));
-            this.setBackground(new java.awt.Color(0, 92, 75));
+            lblMsg.setBackground(new java.awt.Color(243, 161, 132));
+            this.setBackground(new java.awt.Color(243, 161, 132));
         }else{
             sender = false;
-            lblMsg.setBackground(new java.awt.Color(32, 44, 51));
-            this.setBackground(new java.awt.Color(32, 44, 51));
+            lblMsg.setBackground(new java.awt.Color(242, 242, 242));
+            this.setBackground(new java.awt.Color(242, 242, 242));
         }
     }
     public boolean isSender(){ return sender; }
@@ -46,7 +46,7 @@ public class MessagePanel extends javax.swing.JPanel {
         setMinimumSize(new java.awt.Dimension(286, 54));
 
         lblMsg.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        lblMsg.setForeground(new java.awt.Color(255, 255, 255));
+        lblMsg.setForeground(new java.awt.Color(51, 51, 51));
         lblMsg.setText("jLabel1");
         lblMsg.setOpaque(true);
 

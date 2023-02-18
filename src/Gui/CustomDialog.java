@@ -135,9 +135,9 @@ public class CustomDialog extends java.awt.Dialog {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(20, 25, 33));
+        jPanel1.setBackground(new java.awt.Color(249, 250, 252));
 
-        pnlTitleBar.setBackground(new java.awt.Color(30, 37, 49));
+        pnlTitleBar.setBackground(new java.awt.Color(255, 255, 255));
         pnlTitleBar.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
             public void mouseDragged(java.awt.event.MouseEvent evt) {
                 pnlTitleBarMouseDragged(evt);
@@ -163,7 +163,7 @@ public class CustomDialog extends java.awt.Dialog {
         });
 
         lblClose.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        lblClose.setForeground(new java.awt.Color(204, 204, 204));
+        lblClose.setForeground(new java.awt.Color(102, 102, 102));
         lblClose.setText("jLabel2");
 
         javax.swing.GroupLayout pnlTitleBarLayout = new javax.swing.GroupLayout(pnlTitleBar);
@@ -188,16 +188,16 @@ public class CustomDialog extends java.awt.Dialog {
         );
 
         lblMsg.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        lblMsg.setForeground(new java.awt.Color(129, 255, 217));
+        lblMsg.setForeground(new java.awt.Color(51, 51, 51));
         lblMsg.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblMsg.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/confirm.png"))); // NOI18N
         lblMsg.setText("jLabel3");
 
-        jButton1.setBackground(new java.awt.Color(20, 25, 33));
+        jButton1.setBackground(new java.awt.Color(242, 127, 100));
         jButton1.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(129, 255, 217));
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("jButton3");
-        jButton1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(129, 255, 217), 1, true));
+        jButton1.setBorder(null);
         jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 jButton1MouseEntered(evt);
@@ -212,11 +212,11 @@ public class CustomDialog extends java.awt.Dialog {
             }
         });
 
-        jButton2.setBackground(new java.awt.Color(20, 25, 33));
+        jButton2.setBackground(new java.awt.Color(242, 127, 100));
         jButton2.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(129, 255, 217));
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("jButton3");
-        jButton2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(129, 255, 217), 1, true));
+        jButton2.setBorder(null);
         jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 jButton2MouseEntered(evt);
@@ -316,22 +316,22 @@ public class CustomDialog extends java.awt.Dialog {
 
     private void jButton1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseEntered
         // TODO add your handling code here:
-        jButton1.setBackground(new java.awt.Color(204, 204, 204));
+        jButton1.setBackground(new java.awt.Color(235, 70, 35));
     }//GEN-LAST:event_jButton1MouseEntered
 
     private void jButton1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseExited
         // TODO add your handling code here:
-        jButton1.setBackground(new java.awt.Color(20, 25, 33));
+        jButton1.setBackground(new java.awt.Color(242, 127, 100));
     }//GEN-LAST:event_jButton1MouseExited
 
     private void jButton2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseEntered
         // TODO add your handling code here:
-        jButton2.setBackground(new java.awt.Color(204, 204, 204));
+        jButton2.setBackground(new java.awt.Color(235, 70, 35));
     }//GEN-LAST:event_jButton2MouseEntered
 
     private void jButton2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton2MouseExited
         // TODO add your handling code here:
-        jButton2.setBackground(new java.awt.Color(20, 25, 33));
+        jButton2.setBackground(new java.awt.Color(242, 127, 100));
     }//GEN-LAST:event_jButton2MouseExited
 
     /**

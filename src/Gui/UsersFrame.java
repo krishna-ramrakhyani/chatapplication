@@ -9,6 +9,9 @@ import backend.MessageHandler;
 import events.ContactMouseListener;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.awt.geom.RoundRectangle2D;
 import java.io.IOException;
 import java.util.*;
 import javax.swing.JPanel;
@@ -40,6 +43,12 @@ public class UsersFrame extends javax.swing.JFrame {
                         Toolkit.getDefaultToolkit().getScreenSize().height/2 - this.getHeight()/2);
         lblEmail.setText(email);
         chatWindows = new HashMap<>();
+        this.addComponentListener(new ComponentAdapter() {
+               @Override
+                public void componentResized(ComponentEvent e) {
+                    setShape(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 80, 80));
+                }
+            });
         setVisible(true);
     }
     public void sendMessage(String message, String username){
@@ -147,7 +156,7 @@ public class UsersFrame extends javax.swing.JFrame {
         setMinimumSize(new java.awt.Dimension(1263, 763));
         setUndecorated(true);
 
-        jPanel1.setBackground(new java.awt.Color(20, 25, 33));
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setMaximumSize(new java.awt.Dimension(1263, 32767));
         jPanel1.setMinimumSize(new java.awt.Dimension(1263, 0));
         jPanel1.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -189,13 +198,13 @@ public class UsersFrame extends javax.swing.JFrame {
                 .addComponent(lblToClose, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jPanel2.setBackground(new java.awt.Color(18, 28, 37));
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        jPanel3.setBackground(new java.awt.Color(34, 44, 53));
+        jPanel3.setBackground(new java.awt.Color(241, 242, 246));
 
         lblEmail.setBackground(new java.awt.Color(204, 204, 204));
         lblEmail.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        lblEmail.setForeground(new java.awt.Color(204, 204, 204));
+        lblEmail.setForeground(new java.awt.Color(51, 51, 51));
         lblEmail.setText("Username");
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/icons8-user-50.png"))); // NOI18N
@@ -241,7 +250,7 @@ public class UsersFrame extends javax.swing.JFrame {
         jspUsers.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         jspUsers.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
-        lblUserList.setBackground(new java.awt.Color(18, 28, 37));
+        lblUserList.setBackground(new java.awt.Color(255, 255, 255));
 
         javax.swing.GroupLayout lblUserListLayout = new javax.swing.GroupLayout(lblUserList);
         lblUserList.setLayout(lblUserListLayout);
@@ -256,7 +265,7 @@ public class UsersFrame extends javax.swing.JFrame {
 
         jspUsers.setViewportView(lblUserList);
 
-        jSeparator2.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator2.setForeground(new java.awt.Color(102, 102, 102));
         jSeparator2.setMinimumSize(new java.awt.Dimension(50, 2));
         jSeparator2.setPreferredSize(new java.awt.Dimension(50, 2));
 
@@ -282,9 +291,9 @@ public class UsersFrame extends javax.swing.JFrame {
                 .addGap(0, 0, 0))
         );
 
-        pnlChatFrame.setBackground(new java.awt.Color(11, 20, 26));
+        pnlChatFrame.setBackground(new java.awt.Color(241, 242, 246));
 
-        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator1.setForeground(new java.awt.Color(102, 102, 102));
         jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
         javax.swing.GroupLayout pnlChatFrameLayout = new javax.swing.GroupLayout(pnlChatFrame);

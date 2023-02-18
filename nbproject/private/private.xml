@@ -5,12 +5,11 @@
         <group>
             <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/gui/LoginPage.java</file>
             <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/gui/UsersFrame.java</file>
-            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/ClientStatusReceiver.java</file>
-            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/OnlineStatusChecker.java</file>
-            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/ChatServer.java</file>
-            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/ChatClient.java</file>
+            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/gui/ContactPanel.java</file>
+            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/gui/CustomDialog.java</file>
+            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/gui/ChatPanel.java</file>
+            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/gui/MessagePanel.java</file>
             <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/ClientReceive.java</file>
-            <file>file:/C:/Users/Krishna/Desktop/2022/AdvanceJava/networking/ChatApplication/src/backend/ServerReceive.java</file>
         </group>
     </open-files>
 </project-private>

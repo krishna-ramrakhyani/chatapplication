@@ -75,7 +75,7 @@ public class ChatPanel extends javax.swing.JPanel {
         setMinimumSize(new java.awt.Dimension(942, 717));
         setPreferredSize(new java.awt.Dimension(942, 717));
 
-        jPanel1.setBackground(new java.awt.Color(34, 44, 53));
+        jPanel1.setBackground(new java.awt.Color(241, 242, 246));
         jPanel1.setPreferredSize(new java.awt.Dimension(0, 66));
 
         lblEmailIcon.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
@@ -84,11 +84,11 @@ public class ChatPanel extends javax.swing.JPanel {
         lblEmailIcon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         lblEmailTxt.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        lblEmailTxt.setForeground(new java.awt.Color(204, 204, 204));
+        lblEmailTxt.setForeground(new java.awt.Color(51, 51, 51));
         lblEmailTxt.setText("jLabel1");
 
         lblStatus.setFont(new java.awt.Font("Tahoma", 0, 15)); // NOI18N
-        lblStatus.setForeground(new java.awt.Color(204, 204, 204));
+        lblStatus.setForeground(new java.awt.Color(51, 51, 51));
         lblStatus.setText("online");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -117,7 +117,7 @@ public class ChatPanel extends javax.swing.JPanel {
                 .addContainerGap(8, Short.MAX_VALUE))
         );
 
-        jPanel2.setBackground(new java.awt.Color(34, 44, 53));
+        jPanel2.setBackground(new java.awt.Color(241, 242, 246));
 
         lblSend.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/icons8-send-message-55.png"))); // NOI18N
         lblSend.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -126,15 +126,14 @@ public class ChatPanel extends javax.swing.JPanel {
         jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
-        txtUserMsg.setBackground(new java.awt.Color(42, 57, 66));
         txtUserMsg.setColumns(20);
         txtUserMsg.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        txtUserMsg.setForeground(new java.awt.Color(204, 204, 204));
+        txtUserMsg.setForeground(new java.awt.Color(51, 51, 51));
         txtUserMsg.setLineWrap(true);
         txtUserMsg.setRows(5);
         txtUserMsg.setWrapStyleWord(true);
         txtUserMsg.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        txtUserMsg.setCaretColor(new java.awt.Color(204, 204, 204));
+        txtUserMsg.setCaretColor(new java.awt.Color(51, 51, 51));
         jScrollPane2.setViewportView(txtUserMsg);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -162,7 +161,7 @@ public class ChatPanel extends javax.swing.JPanel {
         jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
-        pnlMessage.setBackground(new java.awt.Color(11, 20, 26));
+        pnlMessage.setBackground(new java.awt.Color(240, 236, 229));
         pnlMessage.setAutoscrolls(true);
 
         javax.swing.GroupLayout pnlMessageLayout = new javax.swing.GroupLayout(pnlMessage);
