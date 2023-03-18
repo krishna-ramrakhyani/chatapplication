@@ -8,6 +8,7 @@ import Helpers.CommunicationHelperConstants;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -24,7 +25,10 @@ public class OnlineStatusChecker extends Thread{
         this.clients = clients;
         this.users = users;
     }
-    private String broadcastUsers()throws IOException{
+    private XMLObject broadcastUsers()throws IOException{
+        ArrayList<String> data = new ArrayList<>();
+        data.add("<data-packet>");
+        data.add("	<message-type>" + CommunicationHelperConstants.USERLIST +"</message-type>");
         String usersString = null;
         for (String user : users.keySet()) {
             if (user.equals(email)) {
@@ -32,11 +36,14 @@ public class OnlineStatusChecker extends Thread{
             }
             if(usersString == null){
                 usersString = user + ":" + users.get(user);
+                data.add("	<user>" + usersString + "</user>");
             }else{
-                usersString += ", " + user + ":" + users.get(user);
+                usersString = user + ":" + users.get(user);
+                data.add("	<user>" + usersString + "</user>");
             }
         }
-        return CommunicationHelperConstants.USERLIST + "=" + (usersString);
+        data.add("</data-packet>");
+        return new XMLObject(data);
     }
     public void run(){
         while(currentUserStatus){
@@ -45,7 +52,7 @@ public class OnlineStatusChecker extends Thread{
                 System.out.println("hii");
                 for(String client : clients.keySet()){
                     Socket userSocket = clients.get(client);
-                    String broadcastString = broadcastUsers();
+                    XMLObject broadcastString = broadcastUsers();
                     new PrintWriter(userSocket.getOutputStream(), true).println(broadcastString);
                 }
             }catch(InterruptedException | IOException e ){

@@ -37,7 +37,8 @@ public class LoginPage extends javax.swing.JFrame {
         this.addComponentListener(new ComponentAdapter() {
                @Override
                 public void componentResized(ComponentEvent e) {
-                    setShape(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 80, 80));
+                    setShape(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 70, 70));
+//                    setShape(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 80, 80));
                 }
             });
         setVisible(true);

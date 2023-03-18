@@ -6,7 +6,7 @@ package gui;
 
 import java.awt.Dimension;
 import java.awt.Graphics;
-
+import java.awt.FontMetrics;
 /**
  *
  * @author Krishna
@@ -18,10 +18,13 @@ public class MessagePanel extends javax.swing.JPanel {
      */
     public MessagePanel(Message message) {
         initComponents();
+//               jTextArea1.setText(message.getMessage());
+//        FontMetrics metrics = graphics.getFontMetrics(new java.awt.Font("Tahoma", 0, 20));
         lblMsg.setText(message.getMessage());
         if(message.isSender()){
             sender = true;
-            System.out.println("sender");
+//            System.out.println("sender");
+            
             lblMsg.setBackground(new java.awt.Color(243, 161, 132));
             this.setBackground(new java.awt.Color(243, 161, 132));
         }else{
@@ -29,6 +32,7 @@ public class MessagePanel extends javax.swing.JPanel {
             lblMsg.setBackground(new java.awt.Color(242, 242, 242));
             this.setBackground(new java.awt.Color(242, 242, 242));
         }
+//        pack();
     }
     public boolean isSender(){ return sender; }
     /**
@@ -40,35 +44,48 @@ public class MessagePanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblMsg0 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
         lblMsg = new javax.swing.JLabel();
+
+        lblMsg0.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
+        lblMsg0.setForeground(new java.awt.Color(51, 51, 51));
+        lblMsg0.setText("jLabel1");
+        lblMsg0.setOpaque(true);
+
+        jTextArea1.setColumns(20);
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setRows(5);
+        jTextArea1.setWrapStyleWord(true);
+        jTextArea1.setMaximumSize(new java.awt.Dimension(286, 54));
+        jTextArea1.setMinimumSize(new java.awt.Dimension(286, 54));
+        jTextArea1.setPreferredSize(new java.awt.Dimension(286, 54));
+        jScrollPane1.setViewportView(jTextArea1);
 
         setMaximumSize(new java.awt.Dimension(286, 54));
         setMinimumSize(new java.awt.Dimension(286, 54));
 
-        lblMsg.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
-        lblMsg.setForeground(new java.awt.Color(51, 51, 51));
+        lblMsg.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
         lblMsg.setText("jLabel1");
-        lblMsg.setOpaque(true);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblMsg, javax.swing.GroupLayout.DEFAULT_SIZE, 274, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(lblMsg, javax.swing.GroupLayout.DEFAULT_SIZE, 286, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(lblMsg, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(lblMsg, javax.swing.GroupLayout.DEFAULT_SIZE, 54, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel lblMsg;
+    private javax.swing.JLabel lblMsg0;
     // End of variables declaration//GEN-END:variables
 }

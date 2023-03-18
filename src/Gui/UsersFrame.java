@@ -104,7 +104,7 @@ public class UsersFrame extends javax.swing.JFrame {
             if(usersList.size() >= 8){
                 System.out.println("Scrollbar");
                 jspUsers.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-                lblUserList.setPreferredSize(new Dimension(lblUserList.getWidth(), lblUserList.getHeight()+10));
+                lblUserList.setPreferredSize(new Dimension(lblUserList.getWidth(), lblUserList.getHeight()+30));
             }
             ContactPanel c = new ContactPanel(user);
             c.setBounds(0, j, lblUserList.getWidth(), 88);

@@ -18,8 +18,8 @@ public class ChatServer{
         private Map<String, Boolean> users;
         public Map<String, Socket> broadCastSockets;
 	public ChatServer(){
-            try{   
-                
+            try{
+//                MessageHandler.parseXML(MessageHandler.prepareXML());
                 initialize();
                 createDatabase();
                 loadUsers();

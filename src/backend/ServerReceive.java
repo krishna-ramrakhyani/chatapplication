@@ -63,29 +63,44 @@ public class ServerReceive extends Thread{
             }
             return signUpSuccessful;
         }
-        private String sendUsers(){
+        private XMLObject sendUsers(){
+            ArrayList<String> data = new ArrayList<>();
+            data.add("<data-packet>");
+            data.add("	<message-type>" + CommunicationHelperConstants.USERLIST +"</message-type>");
             String usersString = null;
             for (String user : users.keySet()) {
                 if (user.equals(name)) {
                     continue;
                 }
                 if(usersString == null){
+                    
                     usersString = user + ":" + users.get(user);
+                    data.add("	<user>" + usersString + "</user>");
                 }else{
-                    usersString += ", " + user + ":" + users.get(user);
+                    usersString = user + ":" + users.get(user);
+                    data.add("	<user>" + usersString + "</user>");
                 }
             }
-            return CommunicationHelperConstants.USERLIST + "=" + (usersString);
+            data.add("</data-packet>");
+            return new XMLObject(data);
         }
         private void sendMessage(String message, String email, String sender)throws IOException{
             Socket clientSocket = clients.get(email);
             String str = "";
+            XMLObject msg;
             if(clientSocket != null){
-                str = MessageHandler.prepareUserReceiveMessage(message, sender);
-                new PrintWriter(clientSocket.getOutputStream(), true).println(str);
+//                str = MessageHandler.prepareUserReceiveMessage(message, sender);
+                msg = MessageHandler.prepareUserReceiveMessage(message, sender);
+                new PrintWriter(clientSocket.getOutputStream(), true).println(msg);
             }else{
-                str = CommunicationHelperConstants.MESSAGEERROR + "=" + email + ":" + "User is Offline";
-                writeStream.println(str);
+                ArrayList<String> data = new ArrayList<>();
+                data.add("<data-packet>");
+                data.add("	<message-type>" + CommunicationHelperConstants.MESSAGEERROR +"</message-type>");
+                data.add("	<sender>" + email + "</sender>");
+                data.add("	<message>" + "User is offline" + "</message>");
+                data.add("</data-packet>");
+//                str = CommunicationHelperConstants.MESSAGEERROR + "=" + email + ":" + "User is Offline";
+                writeStream.println(new XMLObject(data));
             }
             
         }
@@ -111,11 +126,25 @@ public class ServerReceive extends Thread{
             
             return loginSuccessful;
         }
-        public String makeLoginResultString(boolean resultState, String resultMessage){
-            return CommunicationHelperConstants.LOGIN + "=" + resultState + ":" + resultMessage;
+        public XMLObject makeLoginResultString(boolean resultState, String resultMessage){
+            ArrayList<String> data = new ArrayList<>();
+            data.add("<data-packet>");
+            data.add("	<message-type>" + CommunicationHelperConstants.LOGIN +"</message-type>");
+            data.add("	<result-state>" + resultState + "</result-state>");
+            data.add("	<result-message>" + resultMessage + "</result-message>");
+            data.add("</data-packet>");
+            return new XMLObject(data);
+//            return CommunicationHelperConstants.LOGIN + "=" + resultState + ":" + resultMessage;
         }
-        public String makeSignUpResultString(boolean resultState, String resultMessage){
-            return CommunicationHelperConstants.SIGNUP + "=" + resultState + ":" + resultMessage;
+        public XMLObject makeSignUpResultString(boolean resultState, String resultMessage){
+            ArrayList<String> data = new ArrayList<>();
+            data.add("<data-packet>");
+            data.add("	<message-type>" + CommunicationHelperConstants.SIGNUP +"</message-type>");
+            data.add("	<result-state>" + resultState + "</result-state>");
+            data.add("	<result-message>" + resultMessage + "</result-message>");
+            data.add("</data-packet>");
+            return new XMLObject(data);
+//            return CommunicationHelperConstants.SIGNUP + "=" + resultState + ":" + resultMessage;
         }
         
 	public void run(){
