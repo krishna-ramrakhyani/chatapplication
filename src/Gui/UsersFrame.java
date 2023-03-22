@@ -7,14 +7,20 @@ package gui;
 import backend.ChatClient;
 import backend.MessageHandler;
 import events.ContactMouseListener;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.geom.RoundRectangle2D;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.*;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JPanel;
+import javax.swing.plaf.basic.BasicScrollBarUI;
+import net.coobird.thumbnailator.Thumbnails;
 
 /**
  *
@@ -43,21 +49,30 @@ public class UsersFrame extends javax.swing.JFrame {
                         Toolkit.getDefaultToolkit().getScreenSize().height/2 - this.getHeight()/2);
         lblEmail.setText(email);
         chatWindows = new HashMap<>();
-        this.addComponentListener(new ComponentAdapter() {
-               @Override
-                public void componentResized(ComponentEvent e) {
-                    setShape(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 80, 80));
-                }
-            });
+        BufferedImage thumbnail;
+        try {
+            thumbnail = Thumbnails.of("C:\\Users\\Krishna\\Desktop\\2022\\AdvanceJava\\networking\\ChatApplication\\src\\resources\\meetme32.png").size(50, 50).asBufferedImage();
+            this.setIconImage(thumbnail);
+        } catch (IOException ex) {
+            Logger.getLogger(UsersFrame.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        jspUsers.getVerticalScrollBar().setUI(new BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = new Color(242, 127, 100);
+            }
+        });
         setVisible(true);
     }
     public void sendMessage(String message, String username){
+        contacts.get(username).setCurrentMessage(message);
         System.out.println(MessageHandler.prepareUserSendMessage(message, username, email));
         clientObj.send(MessageHandler.prepareUserSendMessage(message, username, email));
     }
     public void receiveMessage(String message, String sender){
         System.out.println("hi from receive " + email);
         System.out.println(chatWindows);
+        contacts.get(sender).setCurrentMessage(message);
         ChatPanel myPanel = chatWindows.get(sender);
         MessagePanel messagePanel = myPanel.addMessage(message, false);
         myPanel.showMessage(messagePanel);

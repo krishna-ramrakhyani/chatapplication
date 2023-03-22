@@ -12,8 +12,13 @@ import java.awt.Color;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.geom.RoundRectangle2D;
+import java.awt.image.BufferedImage;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JOptionPane;
+import javax.swing.border.AbstractBorder;
 import javax.swing.border.LineBorder;
+import net.coobird.thumbnailator.Thumbnails;
 /**
  *
  * @author Krishna
@@ -29,19 +34,21 @@ public class LoginPage extends javax.swing.JFrame {
     public LoginPage(ChatClient clientObj) {
         this.clientObj = clientObj;     
         initComponents();
+        AbstractBorder brdrLeft = new TextBubbleBorder(Color.WHITE,4,18,16);
+        jPanel2.setBorder(brdrLeft);
         this.setLocation(Toolkit.getDefaultToolkit().getScreenSize().width/2 - this.getWidth()/2,
                         Toolkit.getDefaultToolkit().getScreenSize().height/2 - this.getHeight()/2);
         jLabel2.setFont(new java.awt.Font("Raleway", 0, 48));
         txtEmail.setBorder(javax.swing.BorderFactory.createTitledBorder(new LineBorder(new Color(160, 160, 160)), "Your Email", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 20))); 
         txtPassword.setBorder(javax.swing.BorderFactory.createTitledBorder(new LineBorder(new Color(160, 160, 160)), "Password", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 20))); 
-        this.addComponentListener(new ComponentAdapter() {
-               @Override
-                public void componentResized(ComponentEvent e) {
-                    setShape(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 70, 70));
-//                    setShape(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 80, 80));
-                }
-            });
+        try {
+            BufferedImage thumbnail = Thumbnails.of("C:\\Users\\Krishna\\Desktop\\2022\\AdvanceJava\\networking\\ChatApplication\\src\\resources\\meetme32.png").size(50, 50).asBufferedImage();
+            this.setIconImage(thumbnail);
+        } catch (IOException ex) {
+            Logger.getLogger(LoginPage.class.getName()).log(Level.SEVERE, null, ex);
+        }
         setVisible(true);
+//        "/resources/meetme32.png"
     }
     
     /**

@@ -7,13 +7,15 @@ package gui;
 import java.awt.event.FocusListener;
 import events.PlaceholderFocusListener;
 import events.SendButtonMouseListener;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.util.ArrayList;
+import java.util.List;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
+import javax.swing.plaf.basic.BasicScrollBarUI;
 /**
  *
  * @author Krishna
@@ -159,7 +161,6 @@ public class ChatPanel extends javax.swing.JPanel {
 
         jScrollPane1.setBorder(null);
         jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
         pnlMessage.setBackground(new java.awt.Color(240, 236, 229));
         pnlMessage.setAutoscrolls(true);
@@ -196,15 +197,24 @@ public class ChatPanel extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
     public void showMessage(MessagePanel message){
-        if(messages.size() > 9){
-            jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-            pnlMessage.setPreferredSize(new Dimension(pnlMessage.getWidth(), pnlMessage.getHeight()+70));
+        int width = 286;
+        int height = 54;
+        List<String> list = WordWrap.wrapLine(message.getMessage(), 28);
+        String msg = "";
+        int count = 0;
+        for (String str : list){
+            msg += str + "\n\r";
+            count++;
         }
-        message.setPreferredSize(new Dimension(286, 54));
+        
+        pnlMessage.setPreferredSize(new Dimension(pnlMessage.getWidth(), refObj.messageY+(54+(count*40))));
+        message.setPreferredSize(new Dimension(286, 54+(count*40)));
         if(message.isSender()){
-            message.setBounds(refObj.sendMessageX, refObj.messageY, 286, 54);
+            message.setBounds(refObj.sendMessageX, refObj.messageY, 286, 54+(count*40));
+            message.setMessage("<html>"+msg.replaceAll("\n\r", "<br>") + "</html>");
         }else{
-            message.setBounds(refObj.reciveMessageX, refObj.messageY, 286, 54);
+            message.setBounds(refObj.reciveMessageX, refObj.messageY, 286, 54+(count*40));
+            message.setMessage("<html>"+msg.replaceAll("\n\r", "<br>")+"</html>");
         }
         message.setVisible(true);
         pnlMessage.add(message);

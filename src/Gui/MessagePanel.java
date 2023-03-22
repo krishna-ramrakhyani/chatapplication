@@ -4,37 +4,62 @@
  */
 package gui;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.FontMetrics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.util.Date;
+import javax.swing.border.AbstractBorder;
 /**
  *
  * @author Krishna
  */
 public class MessagePanel extends javax.swing.JPanel {
     boolean sender = false;
+    String message = "";
+    Color backgroundColor;
     /**
      * Creates new form Message
      */
     public MessagePanel(Message message) {
         initComponents();
-//               jTextArea1.setText(message.getMessage());
-//        FontMetrics metrics = graphics.getFontMetrics(new java.awt.Font("Tahoma", 0, 20));
+        this.message = message.getMessage();
         lblMsg.setText(message.getMessage());
+        setTime();
         if(message.isSender()){
             sender = true;
-//            System.out.println("sender");
-            
+            AbstractBorder brdrLeft = new TextBubbleBorder(new java.awt.Color(243, 161, 132),2,16,16);
+            this.setBorder(brdrLeft);
+            backgroundColor = new java.awt.Color(243, 161, 132);
             lblMsg.setBackground(new java.awt.Color(243, 161, 132));
             this.setBackground(new java.awt.Color(243, 161, 132));
         }else{
             sender = false;
+            AbstractBorder brdrLeft = new TextBubbleBorder(new java.awt.Color(242, 242, 242),2,16,16);
+            this.setBorder(brdrLeft);
+            backgroundColor = new java.awt.Color(242, 242, 242);
             lblMsg.setBackground(new java.awt.Color(242, 242, 242));
             this.setBackground(new java.awt.Color(242, 242, 242));
         }
-//        pack();
+        this.setOpaque(true);
     }
+    
     public boolean isSender(){ return sender; }
+    public String getMessage(){ return message; }
+    
+    public void setTime(){
+        Date d = new Date();
+        String hours = (Integer.toString(d.getHours())).length()==1 ? "0"+d.getHours() : d.getHours()+"";
+        String minutes = (Integer.toString(d.getMinutes())).length()==1 ? "0"+d.getMinutes() : d.getMinutes()+"";
+        String seconds = (Integer.toString(d.getSeconds())).length()==1 ? "0"+d.getSeconds() : d.getSeconds()+"";
+        
+        lblTime.setText(hours + ":" + minutes + ":" + seconds);
+    }
+    public void setMessage(String message){
+        lblMsg.setText(message);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -48,6 +73,7 @@ public class MessagePanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
         lblMsg = new javax.swing.JLabel();
+        lblTime = new javax.swing.JLabel();
 
         lblMsg0.setFont(new java.awt.Font("Tahoma", 0, 20)); // NOI18N
         lblMsg0.setForeground(new java.awt.Color(51, 51, 51));
@@ -69,15 +95,24 @@ public class MessagePanel extends javax.swing.JPanel {
         lblMsg.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
         lblMsg.setText("jLabel1");
 
+        lblTime.setFont(new java.awt.Font("Tahoma", 0, 15)); // NOI18N
+        lblTime.setText("jLabel1");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblMsg, javax.swing.GroupLayout.DEFAULT_SIZE, 286, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(lblMsg, javax.swing.GroupLayout.DEFAULT_SIZE, 235, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblTime))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(lblMsg, javax.swing.GroupLayout.DEFAULT_SIZE, 54, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(lblTime)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -87,5 +122,6 @@ public class MessagePanel extends javax.swing.JPanel {
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel lblMsg;
     private javax.swing.JLabel lblMsg0;
+    private javax.swing.JLabel lblTime;
     // End of variables declaration//GEN-END:variables
 }
